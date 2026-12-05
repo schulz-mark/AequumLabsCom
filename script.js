@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // Clicks on tagged links: data-track says which event, data-track-location where.
-  const clickEvents = { cta: "cta_click", linkedin: "linkedin_contact", resume: "resume_click", nav: "nav_click" };
+  const clickEvents = { cta: "cta_click", linkedin: "linkedin_contact", email: "email_contact", resume: "resume_click", nav: "nav_click" };
   document.addEventListener("click", (event) => {
     const link = event.target.closest("[data-track]");
     if (!link || !clickEvents[link.dataset.track]) return;
@@ -136,17 +136,67 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-track-section]").forEach((s) => sectionObserver.observe(s));
   }
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Hero video: one clip from the bank in index.html, picked at random per visit.
+  // It plays muted on a loop with a pause button. With reduced motion it shows
+  // the clip's still image and waits for the visitor to press play.
+  const videoFigure = document.querySelector("[data-hero-video]");
+  if (videoFigure) {
+    const video = videoFigure.querySelector("video");
+    const button = videoFigure.querySelector(".video-toggle");
+    const textEl = videoFigure.querySelector("figcaption");
+    let bank = [];
+    try {
+      bank = JSON.parse(videoFigure.querySelector(".hero-video-bank").textContent);
+    } catch (e) {}
+
+    if (video && button && bank.length) {
+      const clip = bank[Math.floor(Math.random() * bank.length)];
+      video.poster = clip.poster;
+      video.src = clip.src;
+      if (textEl && clip.text) textEl.textContent = clip.text;
+      track("hero_video_shown", { video: clip.id });
+
+      const setPaused = (paused) => {
+        button.classList.toggle("is-paused", paused);
+        button.setAttribute("aria-label", paused ? "Play video" : "Pause video");
+      };
+
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+      video.addEventListener("play", () => setPaused(false));
+      video.addEventListener("pause", () => setPaused(true));
+
+      if (reduceMotion) {
+        setPaused(true);
+      } else {
+        video.preload = "auto";
+        // Autoplay can still be refused (for example in low-power mode); the
+        // still image stays up and the button offers play.
+        video.play().catch(() => setPaused(true));
+      }
+    }
+  }
+
   // Scroll reveals: content eases into place as it enters the viewport. Skipped
   // entirely for reduced motion or old browsers, so nothing is ever left hidden.
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion || !("IntersectionObserver" in window)) return;
 
   // Containers first; anything inside an element that already reveals is skipped,
   // so nothing animates twice.
   const selectors = [
     ".service-list > *",
+    ".example-story > *",
+    ".example-brief",
     ".principles > *",
-    ".steps > *",
+    ".tool-list > *",
     ".about-layout > *",
     ".contact-layout > *",
     ".band .eyebrow, .band .section-title, .band .section-intro",

@@ -11,10 +11,10 @@
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Aequum Labs | Healthcare Marketing Consulting &amp; AI Tools</title>
+    <title>Aequum Labs | Pharma &amp; Biotech Marketing Strategy and Reporting</title>
     <meta
       name="description"
-      content="Consulting and AI tool development for pharma, biotech, and healthcare marketing, from brand strategy to activation and continuous improvement."
+      content="Senior-led pharma and biotech marketing consulting by Mark Schulz: brand strategy to activation, quarterly website performance reporting, and strategy support for healthcare agencies."
     />
     <meta name="theme-color" content="#101D32" />
     <script>
@@ -31,10 +31,10 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://aequumlabs.com/" />
-    <meta property="og:title" content="Aequum Labs | Healthcare Marketing Consulting &amp; AI Tools" />
+    <meta property="og:title" content="Aequum Labs | Pharma &amp; Biotech Marketing Strategy and Reporting" />
     <meta
       property="og:description"
-      content="Consulting and AI tool development for pharma, biotech, and healthcare marketing, from brand strategy to activation and continuous improvement."
+      content="Senior-led pharma and biotech marketing consulting by Mark Schulz: brand strategy to activation, quarterly website performance reporting, and strategy support for healthcare agencies."
     />
     <meta property="og:image" content="https://aequumlabs.com/assets/brand/social-sharing-template.png" />
     <meta property="og:image:width" content="1200" />
@@ -73,7 +73,7 @@
         <nav class="site-nav" aria-label="Primary">
           <a class="nav-link" href="#services" data-track="nav" data-track-location="header">Services</a>
           <a class="nav-link" href="#about" data-track="nav" data-track-location="header">About</a>
-          <a class="nav-link" href="#tools" data-track="nav" data-track-location="header">Tools</a>
+          <a class="nav-link" href="#how-i-work" data-track="nav" data-track-location="header">How I work</a>
           <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
             <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="4" />
@@ -88,45 +88,82 @@
       </div>
     </header>
 
+    <!-- Shared a/e shape, referenced by the cropped contours in several bands. -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <path
+          id="motif-ae"
+          d="M0.45 40 C3.576 13.333 22.788 0 52 0 H128 C160 0 180 20 180 52 V160 H52 C20 160 0 140 0 108 C0 78 20 60 52 60 H132 V52 C132 44 128 40 120 40 Z M52 100 H132 V120 H52 C44 120 40 118 40 110 C40 102 44 100 52 100 Z"
+          fill-rule="evenodd"
+        />
+      </defs>
+    </svg>
+
     <main id="main">
       <!-- 1. Who this is, who it's for, what you get -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="shell hero-layout">
           <div class="hero-copy">
-            <p class="eyebrow">AI-powered pharma and biotech marketing</p>
-            <h1 id="hero-title">From brand plan to <span class="accent">every channel</span></h1>
+            <p class="eyebrow">Pharma + biotech marketing · Senior-led consulting</p>
+            <h1 id="hero-title">Make what your team knows useful in <span class="accent">what it does next</span></h1>
             <p class="lede">
-              Aequum Labs is my consulting practice and AI lab. I'm Mark Schulz, and I bring more
-              than 25 years of pharma and healthcare marketing to two connected pursuits:
-              consulting for brand and agency teams now, and building AI tools that help marketers
-              move from strategy to action faster, with more room to test, learn, and improve.
+              I'm Mark Schulz. I help pharma and biotech teams and their healthcare agency partners
+              make brand strategy decisions and turn them into work their teams can brief, execute,
+              and measure. I bring more than 25 years of healthcare marketing experience, and use
+              AI-assisted research and planning where it helps us examine the evidence and weigh
+              the options.
             </p>
             <div class="hero-offer">
               <ul class="status-list">
-                <li><span class="tag tag-now"><span class="center-mark" aria-hidden="true"></span>Available now</span> AI-powered consulting</li>
-                <li><span class="tag tag-dev">In development</span> AI planning tools</li>
+                <li><span class="tag tag-now"><span class="center-mark" aria-hidden="true"></span>Available now</span> Strategy, reporting, and agency support</li>
               </ul>
               <div class="hero-actions">
-                <a class="ae-button" href="#contact" data-track="cta" data-track-location="hero">Get in touch</a>
-                <a class="text-link" href="#tools" data-track="cta" data-track-location="hero">See what I'm building</a>
+                <a class="ae-button" href="#contact" data-track="cta" data-track-location="hero">Discuss a challenge</a>
+                <a class="text-link" href="#services" data-track="cta" data-track-location="hero">See the services</a>
               </div>
             </div>
           </div>
-          <div class="hero-motif" aria-hidden="true">
-            <svg viewBox="0 0 368 160" focusable="false">
-              <defs>
-                <path
-                  id="motif-ae"
-                  d="M0.45 40 C3.576 13.333 22.788 0 52 0 H128 C160 0 180 20 180 52 V160 H52 C20 160 0 140 0 108 C0 78 20 60 52 60 H132 V52 C132 44 128 40 120 40 Z M52 100 H132 V120 H52 C44 120 40 118 40 110 C40 102 44 100 52 100 Z"
-                  fill-rule="evenodd"
-                />
-              </defs>
-              <use class="motif-a" href="#motif-ae" />
-              <use class="motif-e" href="#motif-ae" transform="translate(188 0) translate(180 160) rotate(180)" />
-              <rect class="motif-gap" x="165" y="61" width="38" height="38" rx="5" />
-              <rect class="motif-center" x="170" y="66" width="28" height="28" rx="2" />
-            </svg>
-          </div>
+
+          <!-- Hero video: script.js picks one clip from the list at random on each
+               visit. To add a clip, add an entry to the JSON below (4:5, silent,
+               720x900 web copy plus an end-frame poster in assets/video/). -->
+          <figure class="hero-media" data-hero-video>
+            <div class="video-frame">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="assets/video/aequum-takeover-poster.jpg"
+                width="720"
+                height="900"
+                aria-describedby="hero-video-text"
+              ></video>
+              <button class="video-toggle" type="button" aria-label="Pause video" hidden>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" /></svg>
+              </button>
+            </div>
+            <figcaption id="hero-video-text" class="visually-hidden">
+              Animated title card: Take your job to the next level. Aequum Labs.
+            </figcaption>
+            <script type="application/json" class="hero-video-bank">
+              [
+                {
+                  "id": "aequum-takeover",
+                  "src": "assets/video/aequum-takeover.mp4",
+                  "poster": "assets/video/aequum-takeover-poster.jpg",
+                  "text": "Animated title card: Take your job to the next level. AI-powered tools built to take pharma marketing further. Aequum Labs."
+                },
+                {
+                  "id": "callbook-testimonial",
+                  "src": "assets/video/callbook-testimonial.mp4",
+                  "poster": "assets/video/callbook-testimonial-poster.jpg",
+                  "text": "Animated quote: “What impressed me about the Callbook demo wasn’t just the speed. It was how the platform brings structure, clarity and connectivity to marketing planning, from strategy through to tactics, creating a foundation for continuous improvement.” Enric B., Pharmaceutical Marketing Professional."
+                }
+              ]
+            </script>
+          </figure>
         </div>
       </section>
 
@@ -137,40 +174,156 @@
           <p class="eyebrow">Services, available now</p>
           <h2 id="services-title" class="section-title">Work with me</h2>
           <p class="section-intro">
-            By project, on retainer, or embedded with your team. I work directly with pharma,
-            biotech, and healthcare marketing teams and their agencies
-            to decide what the brand should do, plan how it shows up in market, and coordinate it
-            across every channel. AI-assisted research, analysis, and planning help the work move faster
-            without losing rigor.
+            By project, by the quarter, or alongside your team. I work directly with pharma and
+            biotech brand teams and their healthcare agency partners. I deliver every engagement
+            myself, using tools I've built in-house so the work moves faster without losing rigor.
           </p>
+
           <div class="service-list">
-            <article class="service">
-              <h3>Brand strategy</h3>
-              <p>
-                Define the real problem, the audiences that matter most, and the few priorities
-                your brand plan should commit to.
-              </p>
+            <article class="service service-lead">
+              <div class="service-head">
+                <span class="service-num">01</span>
+                <h3>Brand strategy to activation</h3>
+                <p class="powered-by">Powered by <a href="#tools">Callbook</a></p>
+              </div>
+              <div class="service-body">
+                <p>
+                  For a brand launch, plan refresh, or agency brief, when you need a coherent point
+                  of view and a clear way to act on it. I connect your research and competitive
+                  evidence to strategic priorities, audience needs, channel roles, and ways to
+                  measure progress. We can start from your existing materials or from an
+                  independent review using public sources.
+                </p>
+                <p class="deliverables-label">You receive</p>
+                <ul class="deliverables">
+                  <li>A recommended direction, with the reasoning behind it</li>
+                  <li>An activation plan your team and partners can scope from</li>
+                  <li>The evidence, assumptions, and alternatives, kept visible</li>
+                </ul>
+                <a class="text-link service-link" href="#contact" data-track="cta" data-track-location="service-strategy">Discuss a strategy engagement</a>
+              </div>
             </article>
+
             <article class="service">
-              <h3>Activation planning</h3>
+              <span class="service-num">02</span>
+              <h3>Quarterly website performance reporting</h3>
+              <p class="powered-by">Powered by <a href="#tools">WebSpect</a></p>
               <p>
-                Plan how the brand shows up in market, so the core creative and campaign advance
-                the strategy, with agreed measures of what's working.
+                For brand teams who want to know what their website is doing for patients and HCPs.
+                Each quarter I deliver a report built from your Google Analytics data:
               </p>
+              <ul class="deliverables">
+                <li>Patient and HCP audiences reported separately</li>
+                <li>Comparison with the previous quarter</li>
+                <li>What the findings mean for your next decisions</li>
+              </ul>
+              <p class="service-note">
+                Needs only read-only access to your analytics. Your data is kept separate from
+                every other client's.
+              </p>
+              <a class="text-link service-link" href="#contact" data-track="cta" data-track-location="service-reporting">Discuss website reporting</a>
             </article>
+
             <article class="service">
-              <h3>Customer experience and omnichannel orchestration</h3>
+              <span class="service-num">03</span>
+              <h3>Brand and competitive intelligence</h3>
+              <p class="powered-by"><span class="tag tag-dev">In exploration</span></p>
               <p>
-                Extend the campaign across channels: what each HCP and patient audience needs, in
-                what sequence, and what to stop funding.
+                For teams trying to keep track of a defined set of competitors or market changes.
+                I'm piloting BrandScanner, a service that summarizes relevant changes with links to
+                their sources and flags questions worth a closer look.
               </p>
+              <p class="service-note">
+                A pilot starts by agreeing on one market question, the sources, and what would make
+                the summary useful.
+              </p>
+              <a class="text-link service-link" href="#contact" data-track="cta" data-track-location="service-brandscanner">Discuss a pilot</a>
+            </article>
+
+            <article class="service">
+              <span class="service-num">04</span>
+              <h3>Senior strategy support</h3>
+              <p class="powered-by">For agencies and brand teams</p>
+              <p>
+                When you need an experienced strategist on a pitch, account, or defined workstream:
+                framing a brand or CX problem, reviewing a brief, or developing an omnichannel
+                approach.
+              </p>
+              <p class="service-note">
+                Also the route to focused projects such as digital CX assessments, CRM and
+                omnichannel planning, and one-time competitive intelligence work. We agree on the
+                decision, the work, and the outputs up front.
+              </p>
+              <a class="text-link service-link" href="#contact" data-track="cta" data-track-location="service-support">Discuss strategy support</a>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- 3. Why trust me -->
-      <section class="band" id="about" data-track-section="about" aria-labelledby="about-title">
+      <!-- 3. Show the work: a fictional strategy-to-activation example -->
+      <section class="band" id="example" data-track-section="example" aria-labelledby="example-title">
+        <div class="shell">
+          <p class="eyebrow">Example · Fictional</p>
+          <h2 id="example-title" class="section-title">What did we learn last time?</h2>
+          <p class="section-intro">
+            An illustrative strategy decision, and how it reaches an activation brief.
+          </p>
+          <div class="example-layout">
+            <ol class="example-story">
+              <li>
+                <h3>The decision</h3>
+                <p>
+                  A pharma brand team is refreshing an HCP education plan. Should it revive a short
+                  resource for practice staff, or put the effort into its broader education program?
+                </p>
+              </li>
+              <li>
+                <h3>What the earlier team knew</h3>
+                <p>
+                  The resource was shelved before launch: the team couldn't find a way to reach
+                  practice staff. There's no performance result to interpret.
+                </p>
+              </li>
+              <li>
+                <h3>What changed</h3>
+                <p>
+                  The team now has an approved channel it can assess for reaching those staff, which
+                  removes the condition that blocked the idea.
+                </p>
+              </li>
+              <li>
+                <h3>Recommended choice</h3>
+                <p>
+                  Validate the audience need and channel fit before commissioning anything. If the
+                  resource solves a distinct problem staff recognize, brief a small test.
+                </p>
+              </li>
+            </ol>
+            <div class="example-brief">
+              <h3>From decision to brief</h3>
+              <dl>
+                <dt>Audience and job</dt>
+                <dd>Which practice staff the resource is for, and what they should be able to find or understand.</dd>
+                <dt>Channel role</dt>
+                <dd>Whether the approved channel reaches those roles at a useful moment.</dd>
+                <dt>What the agency develops</dt>
+                <dd>A draft brief and a small validation approach, subject to normal approvals.</dd>
+                <dt>What to measure</dt>
+                <dd>Whether staff can find and correctly interpret the information in the test.</dd>
+                <dt>Decision to carry forward</dt>
+                <dd>What would make the team proceed, revise, or stop, with the earlier rationale kept beside the new one.</dd>
+              </dl>
+            </div>
+          </div>
+          <p class="fine-print">
+            This fictional example illustrates the deliverable. A full engagement can cover a broader
+            brand direction, strategic imperatives, customer journey, and partner handoff.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Why trust me -->
+      <section class="band band-inverse" id="about" data-track-section="about" aria-labelledby="about-title">
         <div class="shell about-layout">
           <div>
             <p class="eyebrow">About</p>
@@ -205,10 +358,11 @@
         </div>
       </section>
 
-      <!-- 4. How AI fits: it helps, I decide -->
-      <section class="band band-inverse" data-track-section="how-i-work" aria-labelledby="principles-title">
+      <!-- 5. How AI fits: it helps, I decide -->
+      <section class="band" id="how-i-work" data-track-section="how-i-work" aria-labelledby="principles-title">
         <div class="shell">
-          <h2 id="principles-title" class="section-title">How I work</h2>
+          <p class="eyebrow">How I work</p>
+          <h2 id="principles-title" class="section-title">AI helps. I decide.</h2>
           <p class="section-intro">
             AI does the heavy lifting: research, synthesis, scenario testing, and first drafts.
             The calls, and the accountability for them, are mine.
@@ -230,67 +384,58 @@
         </div>
       </section>
 
-      <!-- 5. What's coming, honestly labeled -->
+      <!-- 6. The in-house tools behind the services. Not products for sale. -->
       <section class="band tone-sky" id="tools" data-track-section="tools" aria-labelledby="tools-title">
         <svg class="contour contour-top" viewBox="0 0 180 160" aria-hidden="true" focusable="false"><use href="#motif-ae" /></svg>
         <div class="shell">
-          <p class="eyebrow">In development</p>
+          <p class="eyebrow">The tools behind the work</p>
           <h2 id="tools-title" class="section-title">Beyond the deck</h2>
-          <div class="section-intro">
-            <p>
-              Great strategy shouldn't end with a presentation. Alongside my consulting, I'm
-              building AI tools that keep the whole plan linked, from research and strategic
-              evaluation to activation planning, channel orchestration, and measurement, so teams
-              can learn as they go.
-            </p>
-            <p>
-              The aim isn't to replace marketing expertise or judgment. It's to help experienced
-              teams spend less time pulling information together and more time deciding,
-              executing, and improving.
-            </p>
+          <p class="section-intro">
+            Great strategy shouldn't end with a presentation. I've built two tools in-house that I
+            use to deliver client work, so more of my time goes to deciding and less to pulling
+            information together.
+          </p>
+          <div class="tool-list">
+            <article class="tool">
+              <h3>Callbook</h3>
+              <p>
+                Keeps a plan connected from research and evidence through strategic choices,
+                activation, and measurement, with the reasoning, alternatives, and sources
+                recorded along the way.
+              </p>
+              <p class="tool-use">Behind every strategy-to-activation engagement</p>
+            </article>
+            <article class="tool">
+              <h3>WebSpect</h3>
+              <p>
+                Turns Google Analytics data from pharma brand websites into consistent reporting,
+                with patient and HCP audiences separated and quarter-over-quarter comparisons.
+              </p>
+              <p class="tool-use">Behind every quarterly website report</p>
+            </article>
           </div>
-          <ol class="steps">
-            <li>
-              <span class="step-num">01</span>
-              <h3>Understand</h3>
-              <p>Ground the plan in context, audiences, and evidence.</p>
-            </li>
-            <li>
-              <span class="step-num">02</span>
-              <h3>Decide</h3>
-              <p>Weigh the options and commit to priorities.</p>
-            </li>
-            <li>
-              <span class="step-num">03</span>
-              <h3>Activate</h3>
-              <p>Turn choices into channels, actions, and measures.</p>
-            </li>
-          </ol>
           <p class="fine-print">
-            These tools aren't available yet. I'm testing them, and what they do will change as
-            they're refined.
+            Callbook and WebSpect are tools I designed and built in-house. I use them to produce
+            your deliverables; they aren't sold or licensed separately.
           </p>
         </div>
       </section>
 
-      <!-- 6. The next step, for clients and peers -->
+      <!-- 7. The next step -->
       <section class="band tone-orange contact" id="contact" data-track-section="contact" aria-labelledby="contact-title">
         <svg class="contour contour-bottom" viewBox="0 0 180 160" aria-hidden="true" focusable="false"><use href="#motif-ae" /></svg>
         <div class="shell contact-layout">
           <div>
-            <h2 id="contact-title" class="section-title">Let's make progress</h2>
+            <p class="eyebrow">Let's make progress</p>
+            <h2 id="contact-title" class="section-title">What decision is your team working through?</h2>
             <p>
-              Have a marketing challenge that needs an experienced outside view? Curious how AI could change
-              the way your team works? Building something and looking for an experienced
-              collaborator?
-            </p>
-            <p>
-              Whether it's an engagement, a partnership, or a conversation about what's possible,
-              I'd welcome hearing from you.
+              Tell me what you're planning, when the decision is due, and where you could use help.
+              A few lines are enough to start.
             </p>
           </div>
           <div class="contact-action">
-            <a class="ae-button" href="https://www.linkedin.com/in/mschulz/" target="_blank" rel="noopener" data-track="linkedin" data-track-location="contact">Message me on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a class="ae-button" href="mailto:mark@aequumlabs.com" data-track="email" data-track-location="contact">Email mark@aequumlabs.com</a>
+            <a class="text-link" href="https://www.linkedin.com/in/mschulz/" target="_blank" rel="noopener" data-track="linkedin" data-track-location="contact">Or message me on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
           </div>
         </div>
       </section>
@@ -309,10 +454,13 @@
         <nav class="footer-nav" aria-label="Footer">
           <a href="#services" data-track="nav" data-track-location="footer">Services</a>
           <a href="#about" data-track="nav" data-track-location="footer">About</a>
-          <a href="#tools" data-track="nav" data-track-location="footer">Tools</a>
+          <a href="#how-i-work" data-track="nav" data-track-location="footer">How I work</a>
           <a href="#contact" data-track="nav" data-track-location="footer">Contact</a>
         </nav>
-        <p class="footer-text">© 2026 Aequum Labs</p>
+        <div class="footer-legal">
+          <p class="footer-text">© 2026 Aequum Labs</p>
+          <p class="footer-text">Aequum Labs is a trade name used by Mark Schulz, sole proprietor.</p>
+        </div>
       </div>
     </footer>
 

@@ -7,8 +7,9 @@
      and one orange focal plane, for strong contrast in both themes.
    - Proportions follow the golden ratio (phi = 1.618): hero, about, and contact
      columns split 1.618 : 1, and heading sizes step up by phi.
-   - Motion only shows things coming into alignment: the a/e pair settles together
-     on load, and content and rules ease into place as they scroll into view. */
+   - Motion only shows things coming into alignment: content and rules ease into
+     place as they scroll into view. The hero video is the one exception, and it
+     has a pause button and a still image for reduced motion. */
 
 /* Tones ------------------------------------------------------------------- */
 
@@ -26,7 +27,6 @@
   --button-border: var(--ae-orange);
   --button-hover-bg: var(--ae-white);
   --button-hover-text: var(--ae-navy);
-  --motif-a: var(--ae-white);
   --contour: color-mix(in srgb, var(--ae-sky) 14%, var(--ae-navy));
 }
 
@@ -43,7 +43,6 @@
   --button-border: var(--ae-navy);
   --button-hover-bg: var(--ae-navy);
   --button-hover-text: var(--ae-white);
-  --motif-a: var(--ae-navy);
   --contour: var(--ae-sky);
 }
 
@@ -168,6 +167,14 @@ button:focus-visible {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Holds the shared a/e shape that the contours reference; takes no space. */
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
 .skip-link {
@@ -442,13 +449,13 @@ button:focus-visible {
 
 .hero h1 {
   margin-bottom: 1.618rem;
-  font-size: clamp(2.6rem, 6.6vw, 5.4rem);
-  line-height: 1.02;
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  line-height: 1.04;
   letter-spacing: -0.035em;
-  max-width: 14ch;
+  max-width: 17ch;
 }
 
-/* "every channel" carries the accent: orange on navy, an orange underline on light. */
+/* "what it does next" carries the accent: orange on navy, an orange underline on light. */
 .accent {
   color: var(--ae-orange);
 }
@@ -466,9 +473,9 @@ button:focus-visible {
   font-size: clamp(1.125rem, 1.6vw, 1.25rem);
 }
 
-/* The tags, the button, and the text beside them all sit on one two-column grid:
-   tags and button share the left column (same width), and the labels and the
-   "See what I'm building" link share the right column (same starting point). */
+/* The tag, the button, and the text beside them all sit on one two-column grid:
+   tag and button share the left column (same width), and the label and the
+   "See the services" link share the right column (same starting point). */
 .hero-offer {
   display: grid;
   grid-template-columns: minmax(10rem, max-content) minmax(0, 1fr);
@@ -515,86 +522,69 @@ button:focus-visible {
   justify-self: start;
 }
 
-.hero-motif {
-  pointer-events: none;
-}
-
-/* The a/e pair is always shown whole (Mark's call, 2026-10-22: no edge bleed). */
-.hero-motif svg {
+/* Hero video: a 4:5 frame in the right column on desktop, below the copy on
+   smaller screens. script.js picks the clip and wires the pause button. */
+.hero-media {
+  margin: 0;
   width: 100%;
-  max-width: 24rem;
-  height: auto;
-  overflow: visible;
+  max-width: 20rem;
 }
 
-/* On phones and tablets the pair moves above the headline as a small opening mark,
-   instead of trailing after the buttons. */
-@media (max-width: 55.99rem) {
-  .hero-layout {
-    gap: 1.75rem;
-  }
-
-  .hero-motif {
-    order: -1;
-  }
-
-  .hero-motif svg {
-    max-width: 8.5rem;
-  }
+.video-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--ae-radius);
+  background: var(--ae-navy);
+  box-shadow: 0 0 0 1px var(--rule);
 }
 
-.motif-a {
-  fill: var(--motif-a);
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.motif-e {
-  fill: var(--ae-sky);
+.video-toggle {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ae-white) 45%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ae-navy) 78%, transparent);
+  color: var(--ae-white);
+  cursor: pointer;
 }
 
-.motif-gap {
-  fill: var(--surface);
+.video-toggle:hover {
+  background: var(--ae-navy);
+  border-color: var(--ae-white);
 }
 
-.motif-center {
-  fill: var(--ae-orange);
-  transform-box: fill-box;
-  transform-origin: center;
+.video-toggle:focus-visible {
+  outline: 3px solid var(--ae-orange);
+  outline-offset: 3px;
 }
 
-/* On load the two halves slide together and the orange center settles in. */
-@media (prefers-reduced-motion: no-preference) {
-  .motif-a {
-    animation: align-a 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
-  }
-
-  .motif-e {
-    animation: align-e 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
-  }
-
-  .motif-gap,
-  .motif-center {
-    animation: settle 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.05s both;
-  }
+.video-toggle svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
 }
 
-@keyframes align-a {
-  from {
-    translate: -36px 0;
-    opacity: 0;
-  }
+.video-toggle .icon-play,
+.video-toggle.is-paused .icon-pause {
+  display: none;
 }
 
-@keyframes align-e {
-  from {
-    translate: 36px 0;
-    opacity: 0;
-  }
-}
-
-@keyframes settle {
-  from {
-    scale: 0;
-  }
+.video-toggle.is-paused .icon-play {
+  display: block;
 }
 
 @media (min-width: 56rem) {
@@ -602,9 +592,9 @@ button:focus-visible {
     grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
   }
 
-  .hero-motif svg {
-    max-width: 32rem;
-    margin-left: auto;
+  .hero-media {
+    max-width: 24rem;
+    justify-self: end;
   }
 }
 
@@ -654,20 +644,18 @@ button:focus-visible {
 @media (min-width: 56rem) {
   .service-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 2.618rem;
+    gap: 3.236rem 2.618rem;
   }
 
-  /* Share rows across cards so headings and body text line up side by side. */
-  .service {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    align-content: start;
+  .service-lead {
+    grid-column: 1 / -1;
   }
 }
 
 .service {
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding-top: 1.5rem;
   border-top: 2px solid var(--rule-strong);
 }
@@ -684,55 +672,233 @@ button:focus-visible {
   transform-origin: left;
 }
 
-.service h3 {
-  margin-bottom: 0.75rem;
+.service-num {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--eyebrow);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
-/* Tools ------------------------------------------------------------------- */
+.service h3 {
+  margin-bottom: 0.5rem;
+}
 
-.steps {
-  display: grid;
-  gap: 1rem;
+.powered-by {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.powered-by a {
+  text-decoration-color: var(--ae-orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.powered-by .tag {
   margin: 0;
+}
+
+.deliverables-label {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.deliverables {
+  margin: 0 0 1rem;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 48rem) {
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 1.25rem;
+.deliverables li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Small orange squares echo the shared center of the a/e mark. */
+.deliverables li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 1px;
+  background: var(--ae-orange);
+}
+
+.service-note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Links sit at the bottom of each card, so they line up across a row. */
+.service-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.service-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The head's last line loses its margin to p:last-child, so the gap lives here. */
+.service-head {
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 56rem) {
+  .service-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+    gap: 0 4.236rem;
   }
 
-  .steps li {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    align-content: start;
+  .service-lead h3 {
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .service-lead .service-body p:first-child {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Example ------------------------------------------------------------------ */
+
+.example-layout {
+  display: grid;
+  gap: 2.618rem;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .example-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4.236rem;
+  }
+}
+
+.example-story {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: story;
+}
+
+.example-story li {
+  position: relative;
+  padding: 0 0 1.75rem 2.75rem;
+  counter-increment: story;
+}
+
+/* A numbered spine connects the four steps of the story. */
+.example-story li::before {
+  content: counter(story);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.3rem;
+  background: var(--ae-orange);
+  color: var(--ae-navy);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.example-story li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  top: 2.2rem;
+  bottom: 0.35rem;
+  width: 2px;
+  background: var(--rule);
+}
+
+.example-story h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.1875rem;
+}
+
+.example-story p {
+  color: var(--muted);
+}
+
+/* The brief is a sky panel in both themes, like the name note. */
+.example-brief {
+  padding: 2rem;
+  background: var(--ae-sky);
+  color: var(--ae-navy);
+  border-radius: var(--ae-radius);
+}
+
+.example-brief h3 {
+  margin-bottom: 1.25rem;
+}
+
+.example-brief dl {
+  margin: 0;
+}
+
+.example-brief dt {
+  font-weight: 700;
+}
+
+.example-brief dd {
+  margin: 0.15rem 0 1rem;
+}
+
+.example-brief dd:last-child {
+  margin-bottom: 0;
+}
+
+/* Tools ------------------------------------------------------------------- */
+
+.tool-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .tool-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* Navy panels on the sky plane, in both themes. */
-.steps li {
-  padding: 1.618rem;
+.tool {
+  display: flex;
+  flex-direction: column;
+  padding: 1.618rem 1.618rem 1.4rem;
   background: var(--ae-navy);
   color: var(--ae-white);
   border-radius: var(--ae-radius);
 }
 
-.step-num {
-  display: block;
-  margin-bottom: 0.75rem;
-  color: var(--ae-orange);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-
-.steps h3 {
-  margin-bottom: 0.5rem;
+.tool h3 {
+  margin-bottom: 0.6rem;
   font-size: 1.75rem;
   letter-spacing: -0.02em;
+}
+
+.tool-use {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--ae-orange);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* How I work -------------------------------------------------------------- */
@@ -824,9 +990,25 @@ button:focus-visible {
   }
 }
 
-.contact p {
+.contact p:not(.eyebrow) {
   max-width: 52ch;
   font-size: 1.1875rem;
+}
+
+.contact .section-title {
+  max-width: 18ch;
+}
+
+.contact-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* The orange underline would vanish on the orange plane. */
+.tone-orange .text-link {
+  text-decoration-color: var(--ae-navy);
 }
 
 .site-footer {
@@ -863,6 +1045,15 @@ button:focus-visible {
   margin: 0;
   color: var(--muted);
   font-size: 0.9375rem;
+}
+
+.footer-legal {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.footer-legal .footer-text + .footer-text {
+  font-size: 0.8125rem;
 }
 
 /* Scroll reveals ------------------------------------------------------------ */
