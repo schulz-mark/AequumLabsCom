@@ -344,6 +344,12 @@ button:focus-visible {
   }
 }
 
+@media (min-width: 48rem) {
+  .nav-contact {
+    display: none;
+  }
+}
+
 /* Shared section styles --------------------------------------------------- */
 
 .hero,
@@ -380,7 +386,8 @@ button:focus-visible {
   background: var(--ae-orange);
 }
 
-.tone-orange .eyebrow::before {
+.tone-orange .eyebrow::before,
+.tone-sky .eyebrow::before {
   background: var(--ae-navy);
 }
 
@@ -473,6 +480,14 @@ button:focus-visible {
   font-size: clamp(1.125rem, 1.6vw, 1.25rem);
 }
 
+.proof {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
 /* The tag, the button, and the text beside them all sit on one two-column grid:
    tag and button share the left column (same width), and the label and the
    "See the services" link share the right column (same starting point). */
@@ -522,6 +537,21 @@ button:focus-visible {
   justify-self: start;
 }
 
+@media (max-width: 30rem) {
+  .hero-offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .status-list li {
+    gap: 0.5rem;
+    justify-items: start;
+  }
+
+  .hero-actions {
+    row-gap: 1rem;
+  }
+}
+
 /* Hero video: a 4:5 frame in the right column on desktop, below the copy on
    smaller screens. script.js picks the clip and wires the pause button. */
 .hero-media {
@@ -539,11 +569,125 @@ button:focus-visible {
   box-shadow: 0 0 0 1px var(--rule);
 }
 
-.video-frame video {
-  display: block;
+.video-frame video,
+.logo-scene {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.video-frame video {
+  display: block;
   object-fit: cover;
+}
+
+.video-frame .is-active {
+  opacity: 1;
+}
+
+/* The logo scene is always navy, whatever the page theme. */
+.logo-scene {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: var(--ae-navy);
+  --motif-a: var(--ae-white);
+}
+
+.logo-mark {
+  width: 78%;
+  height: auto;
+  overflow: visible;
+}
+
+.logo-word {
+  width: 62%;
+  height: auto;
+}
+
+.logo-tagline {
+  margin: 0;
+  color: var(--ae-sky);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.motif-a {
+  fill: var(--motif-a);
+}
+
+.motif-e {
+  fill: var(--ae-sky);
+}
+
+.motif-gap {
+  fill: var(--ae-navy);
+}
+
+.motif-center {
+  fill: var(--ae-orange);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* script.js re-adds .is-playing each time the scene comes round, which
+   restarts the animation: the halves slide together, the center settles, and
+   the wordmark and tagline fade up. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-scene.is-playing .motif-a {
+    animation: align-a 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  }
+
+  .logo-scene.is-playing .motif-e {
+    animation: align-e 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  }
+
+  .logo-scene.is-playing .motif-gap,
+  .logo-scene.is-playing .motif-center {
+    animation: settle 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.05s both;
+  }
+
+  .logo-scene.is-playing .logo-word {
+    animation: fade-up 0.7s ease 1.4s both;
+  }
+
+  .logo-scene.is-playing .logo-tagline {
+    animation: fade-up 0.7s ease 1.8s both;
+  }
+}
+
+@keyframes align-a {
+  from {
+    translate: -36px 0;
+    opacity: 0;
+  }
+}
+
+@keyframes align-e {
+  from {
+    translate: 36px 0;
+    opacity: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    translate: 0 0.5rem;
+    opacity: 0;
+  }
 }
 
 .video-toggle {
@@ -585,6 +729,13 @@ button:focus-visible {
 
 .video-toggle.is-paused .icon-play {
   display: block;
+}
+
+@media (max-width: 55.99rem) {
+  .hero-media {
+    max-width: 17rem;
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 56rem) {
@@ -750,7 +901,30 @@ button:focus-visible {
 
 /* The head's last line loses its margin to p:last-child, so the gap lives here. */
 .service-head {
+  display: flex;
+  flex-direction: column;
   margin-bottom: 1rem;
+}
+
+.service-head .service-link {
+  margin-top: 0;
+  padding-top: 0.25rem;
+}
+
+/* The lead card's link sits under its title on wide screens and after the
+   description on narrow ones; only one of the two copies shows at a time. */
+.service-head .service-link {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .service-head .service-link {
+    display: inline;
+  }
+
+  .service-link-end {
+    display: none;
+  }
 }
 
 @media (min-width: 56rem) {
@@ -875,6 +1049,24 @@ button:focus-visible {
   }
 }
 
+.tools-block {
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 2px solid var(--rule-strong);
+}
+
+.tools-title {
+  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+  letter-spacing: -0.025em;
+}
+
+.tools-intro {
+  max-width: 62ch;
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+}
+
 /* Navy panels on the sky plane, in both themes. */
 .tool {
   display: flex;
@@ -885,8 +1077,9 @@ button:focus-visible {
   border-radius: var(--ae-radius);
 }
 
-.tool h3 {
-  margin-bottom: 0.6rem;
+.tool h4 {
+  margin: 0 0 0.6rem;
+  line-height: 1.2;
   font-size: 1.75rem;
   letter-spacing: -0.02em;
 }
@@ -910,8 +1103,15 @@ button:focus-visible {
 
 @media (min-width: 48rem) {
   .principles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 2.618rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 2.618rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .principles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 2rem;
   }
 
   .principles article {

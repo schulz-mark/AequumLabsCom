@@ -138,49 +138,101 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Hero video: one clip from the bank in index.html, picked at random per visit.
-  // It plays muted on a loop with a pause button. With reduced motion it shows
-  // the clip's still image and waits for the visitor to press play.
-  const videoFigure = document.querySelector("[data-hero-video]");
-  if (videoFigure) {
-    const video = videoFigure.querySelector("video");
-    const button = videoFigure.querySelector(".video-toggle");
-    const textEl = videoFigure.querySelector("figcaption");
+  // Hero player: the logo animation, then a video, then the logo, then the
+  // next video, and round again. A pause button stops the sequence. With
+  // reduced motion it rests on the still logo until the visitor presses play.
+  const player = document.querySelector("[data-hero-player]");
+  if (player) {
+    const logo = player.querySelector(".logo-scene");
+    const video = player.querySelector("video");
+    const button = player.querySelector(".video-toggle");
+    const textEl = player.querySelector("figcaption");
+    const defaultText = textEl ? textEl.textContent.trim() : "";
     let bank = [];
     try {
-      bank = JSON.parse(videoFigure.querySelector(".hero-video-bank").textContent);
+      bank = JSON.parse(player.querySelector(".hero-video-bank").textContent);
     } catch (e) {}
 
-    if (video && button && bank.length) {
-      const clip = bank[Math.floor(Math.random() * bank.length)];
-      video.poster = clip.poster;
-      video.src = clip.src;
-      if (textEl && clip.text) textEl.textContent = clip.text;
-      track("hero_video_shown", { video: clip.id });
+    const LOGO_MS = 4200;
+    let nextClip = 0;
+    let onLogo = true;
+    let paused = false;
+    let logoTimer = null;
+    const shown = new Set();
 
-      const setPaused = (paused) => {
-        button.classList.toggle("is-paused", paused);
-        button.setAttribute("aria-label", paused ? "Play video" : "Pause video");
-      };
+    const setButton = () => {
+      button.classList.toggle("is-paused", paused);
+      button.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
+    };
+
+    const showLogo = () => {
+      onLogo = true;
+      video.classList.remove("is-active");
+      logo.classList.add("is-active");
+      // Restart the logo animation by removing and re-adding its class.
+      logo.classList.remove("is-playing");
+      void logo.offsetWidth;
+      logo.classList.add("is-playing");
+      if (textEl) textEl.textContent = defaultText;
+      // Load the next clip while the logo plays.
+      const clip = bank[nextClip];
+      if (video.getAttribute("src") !== clip.src) {
+        video.src = clip.src;
+        video.load();
+      }
+      clearTimeout(logoTimer);
+      if (!paused) logoTimer = setTimeout(showVideo, LOGO_MS);
+    };
+
+    const showVideo = () => {
+      const clip = bank[nextClip];
+      onLogo = false;
+      logo.classList.remove("is-active");
+      video.classList.add("is-active");
+      if (textEl && clip.text) textEl.textContent = clip.text;
+      if (!shown.has(clip.id)) {
+        shown.add(clip.id);
+        track("hero_video_shown", { video: clip.id });
+      }
+      video.currentTime = 0;
+      video.play().catch(() => {
+        // Autoplay refused (for example in low-power mode): rest on the logo.
+        paused = true;
+        setButton();
+        showLogo();
+      });
+    };
+
+    if (logo && video && button && bank.length) {
+      video.addEventListener("ended", () => {
+        nextClip = (nextClip + 1) % bank.length;
+        showLogo();
+      });
 
       button.hidden = false;
       button.addEventListener("click", () => {
-        if (video.paused) {
-          video.play().catch(() => {});
+        paused = !paused;
+        setButton();
+        if (paused) {
+          clearTimeout(logoTimer);
+          if (!onLogo) video.pause();
+        } else if (onLogo) {
+          // From the still logo (or after reduced motion), go straight to a video.
+          showVideo();
         } else {
-          video.pause();
+          video.play().catch(() => {});
         }
       });
-      video.addEventListener("play", () => setPaused(false));
-      video.addEventListener("pause", () => setPaused(true));
 
+      video.preload = "auto";
       if (reduceMotion) {
-        setPaused(true);
+        paused = true;
+        setButton();
+        logo.classList.add("is-active");
+        video.src = bank[0].src;
       } else {
-        video.preload = "auto";
-        // Autoplay can still be refused (for example in low-power mode); the
-        // still image stays up and the button offers play.
-        video.play().catch(() => setPaused(true));
+        setButton();
+        showLogo();
       }
     }
   }
