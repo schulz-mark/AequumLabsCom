@@ -263,7 +263,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const root = document.documentElement.style;
     const headerH = stickyHeader && getComputedStyle(stickyHeader).position === "sticky" ? stickyHeader.offsetHeight : 0;
     const band = document.querySelector("[data-ike]");
-    const bandH = band && band.classList.contains("is-pinned") && !band.classList.contains("is-dismissed") ? band.offsetHeight : 0;
+    const bandPos = band && !band.classList.contains("is-dismissed") ? getComputedStyle(band).position : "";
+    const bandH = bandPos === "sticky" || bandPos === "fixed" ? band.offsetHeight : 0;
     root.setProperty("--header-h", `${headerH}px`);
     root.setProperty("--stick-h", `${headerH + bandH}px`);
     root.setProperty("--footer-h", `${footer ? footer.offsetHeight : 0}px`);
@@ -383,6 +384,59 @@ document.addEventListener("DOMContentLoaded", () => {
       ike.addEventListener("pointerleave", () => figure.style.setProperty("--lean", "0deg"));
     }
 
+    // Floating (tablet and desktop, before a choice): once the full band has
+    // scrolled up under the nav, a slim strip takes over, fixed under the nav.
+    // A spacer keeps the band's place so the page never jumps.
+    const spacer = document.querySelector(".ike-spacer");
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const floatLine = "Want me to arrange this page for you?";
+    let floating = false;
+
+    // Hide the spacer without moving what the visitor is looking at.
+    const dropSpacer = () => {
+      if (!spacer || spacer.hidden) return;
+      const before = main.getBoundingClientRect().top;
+      spacer.hidden = true;
+      const shift = main.getBoundingClientRect().top - before;
+      if (shift) window.scrollBy({ top: shift, behavior: "instant" });
+    };
+
+    const setFloating = (on) => {
+      if (on === floating || !spacer) return;
+      floating = on;
+      if (on) {
+        spacer.style.height = `${ike.offsetHeight}px`;
+        spacer.hidden = false;
+        ike.classList.add("is-floating");
+        say.textContent = floatLine;
+      } else {
+        ike.classList.remove("is-floating", "is-changing");
+        spacer.hidden = true;
+        if (!chosen) say.textContent = greeting;
+      }
+      updateStickVars();
+    };
+
+    const checkFloat = () => {
+      if (chosen || busy || ike.classList.contains("is-dismissed") || !wide.matches) {
+        if (floating && !busy && !chosen && !ike.classList.contains("is-dismissed")) setFloating(false);
+        return;
+      }
+      const headerBottom = stickyHeader ? stickyHeader.getBoundingClientRect().bottom : 0;
+      const ref = floating ? spacer : ike;
+      setFloating(ref.getBoundingClientRect().bottom < headerBottom);
+    };
+    window.addEventListener("scroll", checkFloat, { passive: true });
+    window.addEventListener("resize", checkFloat);
+
+    ike.querySelector(".ike-showme").addEventListener("click", () => {
+      ike.classList.add("is-changing");
+      say.textContent = "Sure. What would you like to see?";
+      rest("curious");
+      const first = ike.querySelector(".ike-options button");
+      if (first) first.focus();
+    });
+
     // Arranging ---------------------------------------------------------------
     const settle = (choice) => {
       demoCopy.forEach((el) => {
@@ -425,6 +479,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const endPose = choice === "all" ? "reassuring" : "presenting";
 
       if (reduceMotion) {
+        if (floating) {
+          floating = false;
+          ike.classList.remove("is-floating");
+          dropSpacer();
+        }
         arrange(choice);
         settle(choice);
         pin(choice);
@@ -434,6 +493,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const firstName = choice === "all" ? "" : names[orders[choice][0]];
+      if (floating) {
+        floating = false;
+        ike.classList.remove("is-floating");
+        dropSpacer();
+      }
       ike.classList.add("is-pinned", "is-working");
       ike.classList.remove("is-changing");
       updateStickVars();
@@ -502,6 +566,9 @@ document.addEventListener("DOMContentLoaded", () => {
       clearTimeout(idleTimer);
       const close = () => {
         ike.classList.add("is-dismissed");
+        ike.classList.remove("is-floating");
+        floating = false;
+        dropSpacer();
         updateStickVars();
       };
       if (reduceMotion) { close(); return; }
@@ -532,6 +599,7 @@ document.addEventListener("DOMContentLoaded", () => {
       say.textContent = greeting;
       rest("waving-hello");
       startIdle();
+      checkFloat();
     }
   }
 

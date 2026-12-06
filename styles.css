@@ -1494,29 +1494,46 @@ button:focus-visible {
 
 /* After a choice: a slim strip that stays pinned under the nav. */
 .ike.is-pinned {
-  position: sticky;
-  top: var(--header-h, 0px);
   box-shadow: 0 8px 18px -12px rgb(16 29 50 / 0.5);
 }
 
+/* Tablet and desktop: the slim strip stays under the nav. Phones: it only
+   holds on while Ike is rearranging, then lets go. */
+@media (min-width: 48rem) {
+  .ike.is-pinned {
+    position: sticky;
+    top: var(--header-h, 0px);
+  }
+}
+
+.ike.is-pinned.is-working {
+  position: sticky;
+  top: var(--header-h, 0px);
+}
+
+.ike.is-floating .ike-layout,
 .ike.is-pinned .ike-layout {
   grid-template-columns: 3rem minmax(0, 1fr) auto;
   padding-block: 0.35rem;
 }
 
+.ike.is-floating .ike-bot,
 .ike.is-pinned .ike-bot {
   width: 3rem;
   height: 3rem;
 }
 
+.ike.is-floating .ike-figure,
 .ike.is-pinned .ike-figure {
   inset: 0 0 0.3rem;
 }
 
+.ike.is-floating .ike-glow,
 .ike.is-pinned .ike-glow {
   height: 0.3rem;
 }
 
+.ike.is-floating .ike-say,
 .ike.is-pinned .ike-say {
   font-size: 0.9688rem;
 }
@@ -1759,4 +1776,45 @@ main > .contact:last-child {
   flex-direction: column;
   justify-content: center;
   min-height: calc(100svh - var(--stick-h, 0px) - var(--footer-h, 0px));
+}
+
+/* Floating: before a choice, once the full band scrolls away (tablet and
+   desktop only), a slim strip slides in under the nav. */
+.ike-showme {
+  display: none;
+}
+
+.ike.is-floating {
+  position: fixed;
+  top: var(--header-h, 0px);
+  left: 0;
+  right: 0;
+  box-shadow: 0 8px 18px -12px rgb(16 29 50 / 0.5);
+}
+
+.ike.is-floating .ike-options {
+  display: none;
+}
+
+.ike.is-floating .ike-showme {
+  display: inline-block;
+}
+
+.ike.is-floating.is-changing .ike-options {
+  display: flex;
+}
+
+.ike.is-floating.is-changing .ike-showme {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ike.is-floating {
+    animation: ike-slide-in 0.28s ease-out;
+  }
+}
+
+@keyframes ike-slide-in {
+  from { translate: 0 -100%; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
 }
