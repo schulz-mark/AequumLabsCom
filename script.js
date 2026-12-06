@@ -261,10 +261,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (contactForm.action.includes("FORMSPREE_ID")) {
-        status.textContent = "This form isn't connected yet.";
-        return;
-      }
       sendButton.disabled = true;
       sendButton.textContent = "Sending…";
       status.textContent = "";
