@@ -603,6 +603,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Ike peeks up from behind the footer when the contact section comes into view.
+  const peekSection = document.querySelector(".contact");
+  if (peekSection && "IntersectionObserver" in window) {
+    const peekWatch = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          peekSection.classList.add("is-peeking");
+          peekWatch.disconnect();
+        }
+      });
+    }, { threshold: 0.35 });
+    peekWatch.observe(peekSection);
+  } else if (peekSection) {
+    peekSection.classList.add("is-peeking");
+  }
+
   // Scroll reveals: content eases into place as it enters the viewport. Skipped
   // entirely for reduced motion or old browsers, so nothing is ever left hidden.
   if (reduceMotion || !("IntersectionObserver" in window)) return;

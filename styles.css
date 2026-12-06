@@ -1818,3 +1818,96 @@ main > .contact:last-child {
   from { translate: 0 -100%; opacity: 0; }
   to { translate: 0 0; opacity: 1; }
 }
+
+/* Ike peeking up from behind the footer, pointing at the email links ----------
+   The art is cut so 77.66% of it shows above the orange band's bottom edge (the
+   band clips the rest). The arm is its own layer, pivoting at the shoulder. */
+.contact {
+  --peek-w: clamp(13.5rem, 30vw, 30rem);
+  --peek-show: calc(var(--peek-w) * 0.6246);
+  padding-bottom: calc(var(--peek-show) + 2rem);
+}
+
+.contact-peek-shell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.contact-peek {
+  position: absolute;
+  bottom: 0;
+  left: clamp(0rem, 13vw - 3rem, 13rem);
+  width: var(--peek-w);
+  translate: 0 22.34%;
+}
+
+.peek-bob {
+  position: relative;
+  aspect-ratio: 935 / 752;
+}
+
+.peek-body,
+.peek-arm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.peek-arm {
+  transform-origin: 59.04% 54.79%;
+  rotate: -20deg;
+}
+
+/* Motion: he rises into view when the section arrives, bobs gently, and
+   nudges his hand toward the email links every few seconds. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion .contact-peek {
+    translate: 0 100%;
+    transition: translate 0.9s cubic-bezier(0.25, 1.4, 0.45, 1) 0.25s;
+  }
+
+  .motion .contact.is-peeking .contact-peek {
+    translate: 0 22.34%;
+  }
+
+  .peek-bob {
+    animation: peek-bob 3.6s ease-in-out infinite alternate;
+  }
+
+  .peek-arm {
+    animation: peek-point 4.2s ease-in-out 1.4s infinite;
+  }
+
+  /* More eager while the visitor is over the email links. */
+  .contact:has(.contact-action:hover) .peek-arm {
+    animation-duration: 1.4s;
+  }
+}
+
+@keyframes peek-bob {
+  from { translate: 0 0; }
+  to { translate: 0 -6px; }
+}
+
+@keyframes peek-point {
+  0%, 40%, 100% { rotate: -20deg; }
+  10%, 26% { rotate: -29deg; }
+  18%, 34% { rotate: -19deg; }
+}
+
+@media (min-width: 64rem) {
+  .contact-peek-shell {
+    z-index: 1;
+  }
+}
+
+@media print {
+  .contact-peek-shell { display: none; }
+  .contact { padding-bottom: clamp(4.236rem, 9vw, 6.854rem); }
+}
