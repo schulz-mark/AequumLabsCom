@@ -1285,3 +1285,263 @@ button:focus-visible {
 .usecases dt {
   margin: 0;
 }
+
+/* Why Aequum Labs: three pillars, then how the tools come to be ------------ */
+
+@media (min-width: 64rem) {
+  .pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 2.618rem;
+  }
+}
+
+.lab {
+  margin-top: 3.5rem;
+  padding: 2rem;
+  border-radius: 6px;
+  background: var(--ae-navy);
+  color: var(--ae-white);
+}
+
+.lab-title {
+  margin-bottom: 1.5rem;
+  color: var(--ae-white);
+}
+
+.lab-steps {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .lab-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lab-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lab-steps .flow-num {
+  flex: none;
+  margin: 0;
+}
+
+.lab-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin: 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--ae-white) 22%, transparent);
+  list-style: none;
+  color: color-mix(in srgb, var(--ae-white) 82%, var(--ae-navy));
+  font-size: 0.9375rem;
+}
+
+.lab-tools li {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--ae-sky) 45%, transparent);
+  border-radius: 999px;
+}
+
+.lab-tools strong {
+  color: var(--ae-sky);
+}
+
+/* Page guide (robot host) --------------------------------------------------- */
+
+.host {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+  color: var(--ae-navy);
+}
+
+.host[hidden] {
+  display: none;
+}
+
+.host-panel {
+  position: relative;
+  width: min(22rem, calc(100vw - 2.5rem));
+  padding: 1.25rem;
+  border: 1px solid var(--ae-navy);
+  border-radius: 10px;
+  background: var(--ae-white);
+  box-shadow: 0 18px 40px -12px rgb(16 29 50 / 0.45);
+  transform-origin: bottom right;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.host:not(.is-open) .host-panel {
+  opacity: 0;
+  transform: translateY(0.75rem) scale(0.96);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+}
+
+.host-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  background: none;
+  color: var(--ae-navy);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.host-intro {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.host-say {
+  margin: 0;
+  padding-right: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.host-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.host-options button {
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--ae-navy);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ae-navy);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.host-options button:hover,
+.host-options button[aria-pressed="true"] {
+  background: var(--ae-navy);
+  color: var(--ae-white);
+}
+
+.host-options .host-reset {
+  border-style: dashed;
+}
+
+.host-badge {
+  width: 4rem;
+  height: 4rem;
+  padding: 0.45rem;
+  border: 1px solid var(--ae-navy);
+  border-radius: 50%;
+  background: var(--ae-sky);
+  box-shadow: 0 10px 24px -8px rgb(16 29 50 / 0.5);
+  cursor: pointer;
+}
+
+.host.is-open .host-badge {
+  display: none;
+}
+
+.host button:focus-visible {
+  outline: 3px solid var(--ae-orange);
+  outline-offset: 2px;
+}
+
+.bot {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bot-dark { fill: var(--ae-navy); }
+.bot-light { fill: var(--ae-sky); }
+.bot-mid { fill: var(--ae-gray); }
+.bot-accent { fill: var(--ae-orange); }
+.bot-line { stroke: var(--ae-navy); stroke-width: 3; stroke-linecap: round; }
+.bot-smile { fill: none; stroke: var(--ae-navy); stroke-width: 3; stroke-linecap: round; }
+
+.bot-eye { transform-box: fill-box; transform-origin: center; }
+.bot-arm { transform-box: fill-box; transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bot-eye {
+    animation: bot-blink 4.5s infinite;
+  }
+
+  .host.is-open .bot-arm {
+    animation: bot-wave 0.5s ease-in-out 3 alternate;
+  }
+
+  .host-bot.is-spinning .bot,
+  .host-badge.is-spinning .bot {
+    animation: bot-spin 0.9s cubic-bezier(0.5, 0, 0.3, 1);
+  }
+
+  .host-badge {
+    animation: bot-pop 0.35s ease-out;
+  }
+}
+
+@keyframes bot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes bot-wave {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(18deg); }
+}
+
+@keyframes bot-spin {
+  0% { transform: rotateY(0) scale(1); }
+  50% { transform: rotateY(180deg) scale(1.12); }
+  100% { transform: rotateY(360deg) scale(1); }
+}
+
+@keyframes bot-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 30rem) {
+  .host {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .host-panel {
+    width: calc(100vw - 1.5rem);
+  }
+}
+
+@media print {
+  .host { display: none; }
+}

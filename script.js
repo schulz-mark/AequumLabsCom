@@ -253,6 +253,121 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Page guide: a robot host asks what the visitor is here for, then moves the
+  // most useful sections to the top. Every section stays on the page; only the
+  // order changes. The choice lasts for this browser session.
+  const host = document.querySelector("[data-host]");
+  if (host) {
+    const main = document.querySelector("main");
+    const panel = host.querySelector(".host-panel");
+    const badge = host.querySelector(".host-badge");
+    const say = host.querySelector(".host-say");
+    const bot = host.querySelector(".host-bot");
+    const reset = host.querySelector(".host-reset");
+    const choices = host.querySelectorAll("[data-host-choice]");
+    const greeting = say.textContent;
+    const orders = {
+      all: ["services", "callbook", "about", "why-aequum", "contact"],
+      company: ["why-aequum", "services", "callbook", "about", "contact"],
+      mark: ["about", "why-aequum", "services", "callbook", "contact"],
+      demo: ["callbook", "contact", "services", "why-aequum", "about"],
+    };
+    const replies = {
+      all: "Done. The page is back in its usual order.",
+      company: "Here you go: why Aequum Labs exists comes first, then the services.",
+      mark: "Here you go: Mark's background comes first, then what he offers.",
+      demo: "Here you go: Callbook comes first, then how to ask Mark for a demo.",
+    };
+    const contactEmail = document.querySelector('#contact a[href^="mailto:"]');
+    const contactHref = contactEmail ? contactEmail.getAttribute("href") : "";
+    let closeTimer = null;
+
+    badge.appendChild(bot.querySelector(".bot").cloneNode(true));
+
+    const setOpen = (open) => {
+      host.classList.toggle("is-open", open);
+      badge.setAttribute("aria-expanded", String(open));
+    };
+
+    const spin = (el) => {
+      el.classList.remove("is-spinning");
+      void el.offsetWidth;
+      el.classList.add("is-spinning");
+    };
+
+    const arrange = (choice, animate) => {
+      const els = orders[choice].map((id) => document.getElementById(id)).filter(Boolean);
+      const before = new Map(els.map((el) => [el, el.getBoundingClientRect().top]));
+      els.forEach((el) => main.appendChild(el));
+      if (contactEmail) {
+        contactEmail.setAttribute("href", choice === "demo"
+          ? "mailto:mark@aequumlabs.com?subject=Introduction%20and%20Callbook%20demo"
+          : contactHref);
+      }
+      choices.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.hostChoice === choice)));
+      reset.hidden = choice === "all";
+      if (!animate) return;
+      // Slide each section from where it was to where it now sits.
+      els.forEach((el) => {
+        const dy = before.get(el) - el.getBoundingClientRect().top;
+        if (dy) {
+          el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }],
+            { duration: 900, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+        }
+      });
+    };
+
+    choices.forEach((button) => {
+      button.addEventListener("click", () => {
+        const choice = button.dataset.hostChoice;
+        clearTimeout(closeTimer);
+        sessionStorage.setItem("ae-host-choice", choice);
+        track("host_choice", { choice });
+        say.textContent = replies[choice];
+        if (reduceMotion) {
+          arrange(choice, false);
+        } else {
+          spin(bot);
+          setTimeout(() => arrange(choice, true), 450);
+        }
+        const target = choice === "all" ? document.getElementById("top") : document.getElementById(orders[choice][0]);
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        }, reduceMotion ? 0 : 1400);
+        closeTimer = setTimeout(() => {
+          setOpen(false);
+          spin(badge);
+        }, 3200);
+      });
+    });
+
+    host.querySelector(".host-close").addEventListener("click", () => {
+      clearTimeout(closeTimer);
+      setOpen(false);
+      sessionStorage.setItem("ae-host-closed", "1");
+      track("host_close", {});
+      badge.focus();
+    });
+
+    badge.addEventListener("click", () => {
+      say.textContent = sessionStorage.getItem("ae-host-choice") ? "Want to see the page another way?" : greeting;
+      setOpen(true);
+      panel.querySelector("[data-host-choice]").focus();
+    });
+
+    const saved = sessionStorage.getItem("ae-host-choice");
+    host.hidden = false;
+    if (saved && orders[saved]) {
+      arrange(saved, false);
+      setOpen(false);
+    } else if (sessionStorage.getItem("ae-host-closed")) {
+      setOpen(false);
+    } else {
+      setOpen(false);
+      setTimeout(() => setOpen(true), 1500);
+    }
+  }
+
   // Scroll reveals: content eases into place as it enters the viewport. Skipped
   // entirely for reduced motion or old browsers, so nothing is ever left hidden.
   if (reduceMotion || !("IntersectionObserver" in window)) return;
