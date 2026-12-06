@@ -47,7 +47,7 @@
     <link rel="manifest" href="site.webmanifest" />
 
     <link rel="stylesheet" href="assets/brand/aequum-tokens.css" />
-    <link rel="stylesheet" href="styles.css?v=2026-12-06j" />
+    <link rel="stylesheet" href="styles.css?v=2026-12-06l" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -232,7 +232,7 @@
                 <li>Creative briefs ready for your partners</li>
               </ul>
               <p class="package-meta">Powered by <a href="#callbook" data-track="nav" data-track-location="service-strategy">Callbook</a></p>
-              <a class="ae-button package-cta" href="mailto:mark@aequumlabs.com?subject=Strategy%20engagement" target="_blank" rel="noopener" data-track="email" data-track-location="service-strategy">Discuss strategy</a>
+              <a class="ae-button package-cta" href="#contact" data-topic="Brand strategy to activation" data-track="cta" data-track-location="service-strategy">Discuss strategy</a>
             </article>
 
             <article class="package">
@@ -252,7 +252,7 @@
                 <li>Prioritized recommendations and roadmap</li>
               </ul>
               <p class="package-meta">For brand teams and agencies</p>
-              <a class="ae-button package-cta" href="mailto:mark@aequumlabs.com?subject=CRM%20and%20CX" target="_blank" rel="noopener" data-track="email" data-track-location="service-crm-cx">Discuss CRM and CX</a>
+              <a class="ae-button package-cta" href="#contact" data-topic="CRM and CX" data-track="cta" data-track-location="service-crm-cx">Discuss CRM and CX</a>
             </article>
 
             <article class="package">
@@ -271,7 +271,7 @@
                 <li>What to change next quarter</li>
               </ul>
               <p class="package-meta">Powered by WebSpect · Read-only access to your analytics</p>
-              <a class="ae-button package-cta" href="mailto:mark@aequumlabs.com?subject=Quarterly%20website%20reporting" target="_blank" rel="noopener" data-track="email" data-track-location="service-reporting">Discuss reporting</a>
+              <a class="ae-button package-cta" href="#contact" data-topic="Quarterly website reporting" data-track="cta" data-track-location="service-reporting">Discuss reporting</a>
             </article>
 
             <article class="package">
@@ -290,7 +290,7 @@
                 <li>Questions worth a closer look</li>
               </ul>
               <p class="package-meta">Powered by BrandScanner, in pilot</p>
-              <a class="ae-button package-cta" href="mailto:mark@aequumlabs.com?subject=BrandScanner%20pilot" target="_blank" rel="noopener" data-track="email" data-track-location="service-brandscanner">Ask about the pilot</a>
+              <a class="ae-button package-cta" href="#contact" data-topic="Competitive intelligence pilot" data-track="cta" data-track-location="service-brandscanner">Ask about the pilot</a>
             </article>
 
             <article class="package package-wide">
@@ -311,7 +311,7 @@
                   <li><span class="flow-num">3</span><strong>Delivered by me</strong> From first call to final deliverable.</li>
                 </ol>
                 <p class="package-meta">For example: pitch support, brief reviews, omnichannel approaches, workshops, and focused projects, for agencies and brand teams.</p>
-                <a class="ae-button package-cta" href="mailto:mark@aequumlabs.com?subject=Custom%20strategy%20support" target="_blank" rel="noopener" data-track="email" data-track-location="service-custom">Start an intake conversation</a>
+                <a class="ae-button package-cta" href="#contact" data-topic="Custom senior strategy support" data-track="cta" data-track-location="service-custom">Start an intake conversation</a>
               </div>
             </article>
           </div>
@@ -474,8 +474,45 @@
             </p>
           </div>
           <div class="contact-action">
-            <a class="ae-button" href="mailto:mark@aequumlabs.com?subject=Hello%20from%20aequumlabs.com" target="_blank" rel="noopener" data-track="email" data-track-location="contact">Email mark@aequumlabs.com</a>
-            <button class="copy-email" type="button" data-copy="mark@aequumlabs.com" data-track-location="contact">Copy email address</button>
+            <!-- Messages go through Formspree, so no email address appears on the page. -->
+            <form class="contact-form" action="https://formspree.io/f/FORMSPREE_ID" method="POST" data-contact-form>
+              <div class="field">
+                <label for="cf-name">Name</label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+              </div>
+              <div class="field">
+                <label for="cf-email">Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+              </div>
+              <div class="field">
+                <label for="cf-company">Company <span class="field-optional">(optional)</span></label>
+                <input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="160" />
+              </div>
+              <div class="field">
+                <label for="cf-topic">What's it about?</label>
+                <select id="cf-topic" name="topic">
+                  <option>A general question</option>
+                  <option>Introduction and demo</option>
+                  <option>Brand strategy to activation</option>
+                  <option>CRM and CX</option>
+                  <option>Quarterly website reporting</option>
+                  <option>Competitive intelligence pilot</option>
+                  <option>Custom senior strategy support</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" rows="4" required maxlength="5000"></textarea>
+              </div>
+              <!-- A trap for bots: people never see or fill this field. -->
+              <div class="field-trap" aria-hidden="true">
+                <label for="cf-gotcha">Leave this empty</label>
+                <input id="cf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <input type="hidden" name="_subject" value="aequumlabs.com: A general question" />
+              <button class="ae-button" type="submit">Send message</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
             <a class="text-link" href="https://www.linkedin.com/in/mschulz/" target="_blank" rel="noopener" data-track="linkedin" data-track-location="contact">Or message me on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
           </div>
         </div>
@@ -519,10 +556,11 @@
         <div class="footer-legal">
           <p class="footer-text">© 2026 Aequum Labs</p>
           <p class="footer-text">Aequum Labs is a trade name used by Mark Schulz, sole proprietor.</p>
+          <p class="footer-text">This site uses Google Analytics to count visits. Contact form messages are delivered by Formspree and used only to reply to you.</p>
         </div>
       </div>
     </footer>
 
-    <script src="script.js?v=2026-12-06j"></script>
+    <script src="script.js?v=2026-12-06l"></script>
   </body>
 </html>

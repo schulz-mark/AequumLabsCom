@@ -237,21 +237,58 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Copy email: a fallback for visitors with no mail app set up, where a
-  // mailto link does nothing useful.
-  document.querySelectorAll("[data-copy]").forEach((btn) => {
-    const label = btn.textContent;
-    btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy);
-        btn.textContent = "Copied to clipboard";
-      } catch (e) {
-        btn.textContent = btn.dataset.copy;
-      }
-      track("email_copy", { location: btn.dataset.trackLocation || "" });
-      setTimeout(() => { btn.textContent = label; }, 2500);
+  // Contact form: sent through Formspree without leaving the page, so no email
+  // address appears anywhere on the site. Service buttons and Ike's demo
+  // choice preset the topic. Without JavaScript the form still posts normally.
+  const contactForm = document.querySelector("[data-contact-form]");
+  const setTopic = (topic) => {
+    if (!contactForm || !topic) return;
+    const select = contactForm.querySelector("#cf-topic");
+    if ([...select.options].some((o) => o.value === topic)) select.value = topic;
+    contactForm.querySelector('[name="_subject"]').value = `aequumlabs.com: ${select.value}`;
+  };
+  if (contactForm) {
+    const status = contactForm.querySelector(".form-status");
+    const sendButton = contactForm.querySelector('button[type="submit"]');
+    contactForm.querySelector("#cf-topic").addEventListener("change", (e) => setTopic(e.target.value));
+
+    document.querySelectorAll("[data-topic]").forEach((link) => {
+      link.addEventListener("click", () => {
+        setTopic(link.dataset.topic);
+        setTimeout(() => contactForm.querySelector("#cf-name").focus({ preventScroll: true }), 700);
+      });
     });
-  });
+
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (contactForm.action.includes("FORMSPREE_ID")) {
+        status.textContent = "This form isn't connected yet.";
+        return;
+      }
+      sendButton.disabled = true;
+      sendButton.textContent = "Sending…";
+      status.textContent = "";
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        contactForm.classList.add("is-sent");
+        status.textContent = "Thanks! Your message is on its way, and I'll reply by email soon.";
+        track("form_submit", { topic: contactForm.querySelector("#cf-topic").value });
+        document.dispatchEvent(new CustomEvent("ae:contact-sent"));
+        contactForm.reset();
+      } catch (e) {
+        status.textContent = "Sorry, the message didn't go through. Please try again, or message me on LinkedIn.";
+        track("form_error", {});
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send message";
+      }
+    });
+  }
 
   // Sticky offsets: how much of the top of the window the sticky header (and
   // Ike's pinned band) cover, and how tall the footer is. CSS uses these so
@@ -304,8 +341,6 @@ document.addEventListener("DOMContentLoaded", () => {
       mark: "getting to know Mark",
       demo: "an introduction and demo",
     };
-    const contactEmail = document.querySelector('#contact a[href^="mailto:"]');
-    const contactHref = contactEmail ? contactEmail.getAttribute("href") : "";
     const demoCopy = document.querySelectorAll("[data-ike-demo]");
     demoCopy.forEach((el) => { el.dataset.ikeDefault = el.textContent.trim().replace(/\s+/g, " "); });
     let busy = false;
@@ -442,11 +477,9 @@ document.addEventListener("DOMContentLoaded", () => {
       demoCopy.forEach((el) => {
         el.textContent = choice === "demo" ? el.dataset.ikeDemo : el.dataset.ikeDefault;
       });
-      if (contactEmail) {
-        contactEmail.setAttribute("href", choice === "demo"
-          ? "mailto:mark@aequumlabs.com?subject=Introduction%20and%20Callbook%20demo"
-          : contactHref);
-      }
+      const topicSelect = document.getElementById("cf-topic");
+      if (choice === "demo") setTopic("Introduction and demo");
+      else if (topicSelect && topicSelect.value === "Introduction and demo") setTopic("A general question");
       choices.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ikeChoice === choice && choice !== "all")));
     };
 
@@ -546,11 +579,10 @@ document.addEventListener("DOMContentLoaded", () => {
       rest(open ? "curious" : "presenting");
     });
 
-    // Celebrate briefly when someone reaches out.
+    // Celebrate briefly when someone sends a message.
     let cheerTimer = null;
-    document.addEventListener("click", (event) => {
-      const reach = event.target.closest('a[href^="mailto:"], [data-copy]');
-      if (!reach || busy || ike.classList.contains("is-dismissed")) return;
+    document.addEventListener("ae:contact-sent", () => {
+      if (busy || ike.classList.contains("is-dismissed")) return;
       clearTimeout(cheerTimer);
       const before = say.textContent;
       setPose("celebrating");
