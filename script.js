@@ -291,22 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setHeaderHeight();
     window.addEventListener("resize", setHeaderHeight);
 
-    const makeTag = (text) => {
-      const tag = document.createElement("p");
-      tag.className = "ike-tag";
-      tag.appendChild(botSvg.cloneNode(true));
-      tag.append(text);
-      return tag;
-    };
-
-    const clearTags = () => document.querySelectorAll(".ike-tag").forEach((t) => t.remove());
-
     const settle = (choice) => {
-      clearTags();
-      if (choice !== "all") {
-        const first = document.getElementById(orders[choice][0]);
-        first.querySelector(".shell").prepend(makeTag("Picked by Ike for you"));
-      }
       if (contactEmail) {
         contactEmail.setAttribute("href", choice === "demo"
           ? "mailto:mark@aequumlabs.com?subject=Introduction%20and%20Callbook%20demo"
@@ -337,8 +322,6 @@ document.addEventListener("DOMContentLoaded", () => {
       busy = true;
       sessionStorage.setItem("ae-ike-choice", choice);
       track("ike_choice", { choice });
-      clearTags();
-
       if (reduceMotion) {
         arrange(choice);
         settle(choice);
@@ -363,7 +346,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const moved = arrange(choice);
         moved.forEach(({ el, dy }, i) => {
           el.classList.add("ike-moving");
-          if (i < 3) el.querySelector(".shell").prepend(makeTag("Ike moved this"));
           el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }],
             { duration: 1100, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
           setTimeout(() => el.classList.remove("ike-moving"), 2400);
@@ -392,6 +374,14 @@ document.addEventListener("DOMContentLoaded", () => {
       ike.classList.toggle("is-changing");
       say.textContent = ike.classList.contains("is-changing") ? "Sure. What would you like to see?" : say.textContent;
     });
+
+    // Dismiss hides Ike for the rest of this session (a new tab starts fresh).
+    ike.querySelector(".ike-dismiss").addEventListener("click", () => {
+      sessionStorage.setItem("ae-ike-dismissed", "1");
+      track("ike_dismiss", {});
+      ike.classList.add("is-dismissed");
+    });
+    if (sessionStorage.getItem("ae-ike-dismissed")) ike.classList.add("is-dismissed");
 
     const saved = sessionStorage.getItem("ae-ike-choice");
     if (saved && orders[saved]) {

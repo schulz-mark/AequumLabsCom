@@ -1369,7 +1369,7 @@ button:focus-visible {
 
 .ike-layout {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
   gap: 1.25rem;
   align-items: center;
   padding-block: 1rem;
@@ -1443,7 +1443,7 @@ button:focus-visible {
 }
 
 .ike.is-pinned .ike-layout {
-  grid-template-columns: 2.5rem minmax(0, 1fr);
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
   padding-block: 0.5rem;
 }
 
@@ -1494,30 +1494,6 @@ button:focus-visible {
   transition: transform 2.2s cubic-bezier(0.3, 0, 0.2, 1);
 }
 
-/* Ike's label on the sections he moves. */
-.ike-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 1.25rem;
-  padding: 0.3rem 0.75rem 0.3rem 0.35rem;
-  border-radius: 999px;
-  background: var(--ae-sky);
-  color: var(--ae-navy);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.tone-sky .ike-tag {
-  background: var(--ae-navy);
-  color: var(--ae-white);
-}
-
-.ike-tag .bot {
-  width: 1.4rem;
-}
-
 .ike-moving {
   position: relative;
   z-index: 2;
@@ -1546,7 +1522,6 @@ button:focus-visible {
 
 .bot-dark { fill: var(--ae-navy); }
 .bot-light { fill: var(--ae-white); }
-.tone-sky .ike-tag .bot-light { fill: var(--ae-sky); }
 .bot-mid { fill: var(--ae-gray); }
 .bot-accent { fill: var(--ae-orange); }
 .bot-line { stroke: var(--ae-navy); stroke-width: 3; stroke-linecap: round; }
@@ -1609,4 +1584,108 @@ button:focus-visible {
 
 @media print {
   .ike { display: none; }
+}
+
+/* Dismiss sits at the far right of the band. */
+.ike .ike-dismiss {
+  align-self: center;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ike .ike-dismiss:hover {
+  border-color: var(--ae-navy);
+}
+
+.ike.is-dismissed {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .ike-layout {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  .ike.is-pinned .ike-layout {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .ike .ike-dismiss {
+    grid-column: 2;
+    justify-self: start;
+    padding-inline: 0;
+  }
+}
+
+/* The fifth service spans the row under the first four. */
+.package-wide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 56rem) {
+  .package-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+    gap: 0 3rem;
+    align-items: start;
+  }
+}
+
+.package-wide .package-promise {
+  margin-bottom: 0;
+}
+
+.package-steps {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .package-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.package-steps li {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.package-steps .flow-num {
+  display: grid;
+  margin-bottom: 0.5rem;
+}
+
+.package-steps strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--text);
+}
+
+.package-wide .package-meta {
+  margin-top: 0;
+}
+
+@media (min-width: 56rem) {
+  .package-wide .package-cta {
+    align-self: start;
+    justify-self: start;
+    padding-inline: 1.5rem;
+  }
+}
+
+.package-wide-body {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.25rem;
+}
+
+@media (min-width: 56rem) {
+  .package-wide-body {
+    padding-top: 0;
+  }
 }

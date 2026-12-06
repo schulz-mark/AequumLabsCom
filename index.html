@@ -47,7 +47,7 @@
     <link rel="manifest" href="site.webmanifest" />
 
     <link rel="stylesheet" href="assets/brand/aequum-tokens.css" />
-    <link rel="stylesheet" href="styles.css?v=2026-12-06b" />
+    <link rel="stylesheet" href="styles.css?v=2026-12-06c" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -124,6 +124,7 @@
             <button type="button" class="ike-reset" data-ike-choice="all">Show the usual order</button>
           </div>
         </div>
+        <button type="button" class="ike-dismiss">Dismiss Ike</button>
       </div>
       <div class="ike-progress" aria-hidden="true"></div>
     </section>
@@ -212,7 +213,7 @@
       <section class="band band-inverse" id="services" data-track-section="services" aria-labelledby="services-title">
         <div class="shell">
           <p class="eyebrow">Services</p>
-          <h2 id="services-title" class="section-title">Four ways to work with me</h2>
+          <h2 id="services-title" class="section-title">Several ways to work with me</h2>
           <p class="section-intro">Each one is delivered by me, from first call to final deliverable.</p>
 
           <div class="package-list">
@@ -237,12 +238,32 @@
 
             <article class="package">
               <svg class="package-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <circle cx="9" cy="12" r="4" />
+                <circle cx="39" cy="12" r="4" />
+                <circle cx="9" cy="36" r="4" />
+                <path d="M13 12h22M39 16v6a6 6 0 0 1-6 6H15a6 6 0 0 0-6 6v-2" />
+                <rect class="icon-accent" x="34" y="31" width="10" height="10" rx="1.5" />
+              </svg>
+              <p class="package-num">02</p>
+              <h3>CRM and CX assessment or custom design</h3>
+              <p class="package-promise">See what your customer experience delivers today, or design what comes next.</p>
+              <ul class="package-includes">
+                <li>Review of current CRM and omnichannel journeys</li>
+                <li>Custom CRM and CX program design</li>
+                <li>Prioritized recommendations and roadmap</li>
+              </ul>
+              <p class="package-meta">For brand teams and agencies</p>
+              <a class="ae-button package-cta" href="mailto:mark@aequumlabs.com?subject=CRM%20and%20CX" target="_blank" rel="noopener" data-track="email" data-track-location="service-crm-cx">Discuss CRM and CX</a>
+            </article>
+
+            <article class="package">
+              <svg class="package-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
                 <path d="M6 42h36" />
                 <path d="M11 42V30M20 42V22M29 42V26M38 42V14" />
                 <path d="M8 24l11-9 9 5 12-11" />
                 <rect class="icon-accent" x="35" y="4" width="9" height="9" rx="1.5" />
               </svg>
-              <p class="package-num">02</p>
+              <p class="package-num">03</p>
               <h3>Quarterly website reporting</h3>
               <p class="package-promise">See what your brand site does for patients and HCPs.</p>
               <ul class="package-includes">
@@ -261,7 +282,7 @@
                 <path d="M13 20a7 7 0 0 1 7-7" />
                 <rect class="icon-accent" x="16" y="16" width="8" height="8" rx="1.5" />
               </svg>
-              <p class="package-num">03 <span class="tag tag-dev">Pilot</span></p>
+              <p class="package-num">04 <span class="tag tag-dev">Pilot</span></p>
               <h3>Competitive intelligence</h3>
               <p class="package-promise">Keep track of the competitors and changes that matter.</p>
               <ul class="package-includes">
@@ -273,22 +294,26 @@
               <a class="ae-button package-cta" href="mailto:mark@aequumlabs.com?subject=BrandScanner%20pilot" target="_blank" rel="noopener" data-track="email" data-track-location="service-brandscanner">Ask about the pilot</a>
             </article>
 
-            <article class="package">
-              <svg class="package-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <circle cx="17" cy="24" r="11" />
-                <circle cx="31" cy="24" r="11" />
-                <rect class="icon-accent" x="19" y="19" width="10" height="10" rx="1.5" />
-              </svg>
-              <p class="package-num">04</p>
-              <h3>Senior strategy support</h3>
-              <p class="package-promise">An experienced strategist on your pitch, account, or workstream.</p>
-              <ul class="package-includes">
-                <li>Brand and CX problem framing</li>
-                <li>Brief reviews and omnichannel approaches</li>
-                <li>CX assessments, CRM planning, focused projects</li>
-              </ul>
-              <p class="package-meta">For agencies and brand teams</p>
-              <a class="ae-button package-cta" href="mailto:mark@aequumlabs.com?subject=Strategy%20support" target="_blank" rel="noopener" data-track="email" data-track-location="service-support">Discuss support</a>
+            <article class="package package-wide">
+              <div class="package-wide-head">
+                <svg class="package-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                  <circle cx="17" cy="24" r="11" />
+                  <circle cx="31" cy="24" r="11" />
+                  <rect class="icon-accent" x="19" y="19" width="10" height="10" rx="1.5" />
+                </svg>
+                <p class="package-num">05</p>
+                <h3>Custom senior strategy support</h3>
+                <p class="package-promise">A fully customizable scope and set of deliverables, shaped around what your team needs.</p>
+              </div>
+              <div class="package-wide-body">
+                <ol class="package-steps">
+                  <li><span class="flow-num">1</span><strong>Intake conversation</strong> Your challenge, timing, team, and what a useful result looks like.</li>
+                  <li><span class="flow-num">2</span><strong>Scope and deliverables agreed</strong> Built for your needs, not a standard package.</li>
+                  <li><span class="flow-num">3</span><strong>Delivered by me</strong> From first call to final deliverable.</li>
+                </ol>
+                <p class="package-meta">For example: pitch support, brief reviews, omnichannel approaches, workshops, and focused projects, for agencies and brand teams.</p>
+                <a class="ae-button package-cta" href="mailto:mark@aequumlabs.com?subject=Custom%20strategy%20support" target="_blank" rel="noopener" data-track="email" data-track-location="service-custom">Start an intake conversation</a>
+              </div>
             </article>
           </div>
         </div>
@@ -471,6 +496,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=2026-12-06b"></script>
+    <script src="script.js?v=2026-12-06c"></script>
   </body>
 </html>
