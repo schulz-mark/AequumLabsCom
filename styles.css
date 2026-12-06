@@ -1819,12 +1819,12 @@ main > .contact:last-child {
   to { translate: 0 0; opacity: 1; }
 }
 
-/* Ike peeking up from behind the footer, pointing at the email links ----------
-   The art is cut so 77.66% of it shows above the orange band's bottom edge (the
+/* Ike peeking up from behind the footer, centred, pointing up at the email links ----------
+   The art is cut so 70.59% of it shows above the orange band's bottom edge (the
    band clips the rest). The arm is its own layer, pivoting at the shoulder. */
 .contact {
-  --peek-w: clamp(13.5rem, 30vw, 30rem);
-  --peek-show: calc(var(--peek-w) * 0.6246);
+  --peek-w: clamp(15rem, 36vw, 34rem);
+  --peek-show: calc(var(--peek-w) * 0.6642);
   padding-bottom: calc(var(--peek-show) + 2rem);
 }
 
@@ -1840,14 +1840,15 @@ main > .contact:last-child {
 .contact-peek {
   position: absolute;
   bottom: 0;
-  left: clamp(0rem, 13vw - 3rem, 13rem);
+  left: 50%;
   width: var(--peek-w);
-  translate: 0 22.34%;
+  margin-left: calc(var(--peek-w) * -0.4566);
+  translate: 0 29.41%;
 }
 
 .peek-bob {
   position: relative;
-  aspect-ratio: 935 / 752;
+  aspect-ratio: 1084 / 1020;
 }
 
 .peek-body,
@@ -1860,8 +1861,8 @@ main > .contact:last-child {
 }
 
 .peek-arm {
-  transform-origin: 59.04% 54.79%;
-  rotate: -20deg;
+  transform-origin: 64.3% 51.96%;
+  rotate: 14deg;
 }
 
 /* Motion: he rises into view when the section arrives, bobs gently, and
@@ -1873,7 +1874,7 @@ main > .contact:last-child {
   }
 
   .motion .contact.is-peeking .contact-peek {
-    translate: 0 22.34%;
+    translate: 0 29.41%;
   }
 
   .peek-bob {
@@ -1896,9 +1897,9 @@ main > .contact:last-child {
 }
 
 @keyframes peek-point {
-  0%, 40%, 100% { rotate: -20deg; }
-  10%, 26% { rotate: -29deg; }
-  18%, 34% { rotate: -19deg; }
+  0%, 40%, 100% { rotate: 14deg; }
+  10%, 26% { rotate: 21deg; }
+  18%, 34% { rotate: 11deg; }
 }
 
 @media (min-width: 64rem) {
