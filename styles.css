@@ -786,315 +786,290 @@ button:focus-visible {
 
 /* Services ---------------------------------------------------------------- */
 
-.service-list {
+/* Services: four packages, each a self-contained card ----------------------- */
+
+.package-list {
   display: grid;
-  gap: 2.618rem;
-  margin-top: 1rem;
+  gap: 1.25rem;
+  margin-top: 2rem;
 }
 
-@media (min-width: 56rem) {
-  .service-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3.236rem 2.618rem;
-  }
-
-  .service-lead {
-    grid-column: 1 / -1;
+@media (min-width: 40rem) {
+  .package-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.service {
-  position: relative;
+@media (min-width: 72rem) {
+  .package-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.package {
   display: flex;
   flex-direction: column;
-  padding-top: 1.5rem;
-  border-top: 2px solid var(--rule-strong);
+  padding: 1.75rem 1.5rem 1.5rem;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ae-orange);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text) 4%, transparent);
 }
 
-/* An orange segment rides the top rule. */
-.service::before {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: 0;
-  width: 3.236rem;
-  height: 4px;
-  background: var(--ae-orange);
-  transform-origin: left;
+/* Line-work icons: strokes in the eyebrow color, the shared orange square as accent. */
+.package-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.25rem;
+  fill: none;
+  stroke: var(--eyebrow);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.service-num {
-  display: block;
-  margin-bottom: 0.6rem;
+.package-icon .icon-accent {
+  fill: var(--ae-orange);
+  stroke: none;
+}
+
+.package-num {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
   color: var(--eyebrow);
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
 
-.service h3 {
-  margin-bottom: 0.5rem;
-}
-
-.powered-by {
-  margin-bottom: 1rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.powered-by a {
-  text-decoration-color: var(--ae-orange);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
-}
-
-.powered-by .tag {
+.package-num .tag {
   margin: 0;
 }
 
-.deliverables-label {
-  margin-bottom: 0.4rem;
-  font-weight: 700;
+.package h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.375rem;
+  line-height: 1.2;
 }
 
-.deliverables {
-  margin: 0 0 1rem;
-  padding: 0;
+.package-promise {
+  margin-bottom: 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.package-includes {
+  margin: 0 0 1.25rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--rule);
   list-style: none;
 }
 
-.deliverables li {
+.package-includes li {
   position: relative;
   padding-left: 1.25rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.9688rem;
 }
 
 /* Small orange squares echo the shared center of the a/e mark. */
-.deliverables li::before {
+.package-includes li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.62em;
+  top: 0.6em;
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 1px;
   background: var(--ae-orange);
 }
 
-.service-note {
+.package-meta {
+  margin-top: auto;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.package-meta a {
+  text-decoration-color: var(--ae-orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.package-cta {
+  align-self: stretch;
+  text-align: center;
+}
+
+/* Callbook in practice ------------------------------------------------------ */
+
+.flow {
+  display: grid;
+  gap: 0.75rem;
+  margin: 2rem 0 3rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+@media (min-width: 48rem) {
+  .flow {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.flow li {
+  position: relative;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+/* A small connector arrow between steps on wide screens. */
+@media (min-width: 48rem) {
+  .flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -0.6rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-top: 2px solid var(--ae-orange);
+    border-right: 2px solid var(--ae-orange);
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+
+.flow-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-bottom: 0.6rem;
+  border-radius: 3px;
+  background: var(--ae-orange);
+  color: var(--ae-navy);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.flow h3 {
+  margin-bottom: 0.3rem;
+  font-size: 1.0625rem;
+}
+
+.flow p {
+  margin: 0;
   color: var(--muted);
   font-size: 0.9375rem;
 }
 
-/* Links sit at the bottom of each card, so they line up across a row. */
-.service-link {
-  align-self: flex-start;
-  margin-top: auto;
-  padding-top: 0.75rem;
-}
-
-.service-body {
-  display: flex;
-  flex-direction: column;
-}
-
-/* The head's last line loses its margin to p:last-child, so the gap lives here. */
-.service-head {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1rem;
-}
-
-.service-head .service-link {
-  margin-top: 0;
-  padding-top: 0.25rem;
-}
-
-/* The lead card's link sits under its title on wide screens and after the
-   description on narrow ones; only one of the two copies shows at a time. */
-.service-head .service-link {
-  display: none;
-}
-
-@media (min-width: 56rem) {
-  .service-head .service-link {
-    display: inline;
-  }
-
-  .service-link-end {
-    display: none;
-  }
-}
-
-@media (min-width: 56rem) {
-  .service-lead {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
-    gap: 0 4.236rem;
-  }
-
-  .service-lead h3 {
-    font-size: 2rem;
-    letter-spacing: -0.02em;
-  }
-
-  .service-lead .service-body p:first-child {
-    font-size: 1.1875rem;
-  }
-}
-
-/* Example ------------------------------------------------------------------ */
-
-.example-layout {
+.usecases-layout {
   display: grid;
   gap: 2.618rem;
   align-items: start;
 }
 
 @media (min-width: 56rem) {
-  .example-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .usecases-layout {
+    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
     gap: 4.236rem;
   }
 }
 
-.example-story {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: story;
-}
-
-.example-story li {
-  position: relative;
-  padding: 0 0 1.75rem 2.75rem;
-  counter-increment: story;
-}
-
-/* A numbered spine connects the four steps of the story. */
-.example-story li::before {
-  content: counter(story);
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  border-radius: 0.3rem;
-  background: var(--ae-orange);
-  color: var(--ae-navy);
-  font-size: 0.9375rem;
-  font-weight: 700;
-}
-
-.example-story li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 0.9rem;
-  top: 2.2rem;
-  bottom: 0.35rem;
-  width: 2px;
-  background: var(--rule);
-}
-
-.example-story h3 {
-  margin-bottom: 0.35rem;
-  font-size: 1.1875rem;
-}
-
-.example-story p {
-  color: var(--muted);
-}
-
-/* The brief is a sky panel in both themes, like the name note. */
-.example-brief {
-  padding: 2rem;
-  background: var(--ae-sky);
-  color: var(--ae-navy);
-  border-radius: var(--ae-radius);
-}
-
-.example-brief h3 {
+.usecases-title {
   margin-bottom: 1.25rem;
 }
 
-.example-brief dl {
+.usecases {
+  display: grid;
+  gap: 1.25rem 2rem;
   margin: 0;
 }
 
-.example-brief dt {
-  font-weight: 700;
-}
-
-.example-brief dd {
-  margin: 0.15rem 0 1rem;
-}
-
-.example-brief dd:last-child {
-  margin-bottom: 0;
-}
-
-/* Tools ------------------------------------------------------------------- */
-
-.tool-list {
-  display: grid;
-  gap: 1.25rem;
-}
-
-@media (min-width: 48rem) {
-  .tool-list {
+@media (min-width: 40rem) {
+  .usecases {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.tools-block {
-  margin-top: clamp(3.5rem, 7vw, 5rem);
-  padding-top: clamp(2.5rem, 5vw, 3.5rem);
-  border-top: 2px solid var(--rule-strong);
-}
-
-.tools-title {
-  margin-bottom: 1rem;
-  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
-  letter-spacing: -0.025em;
-}
-
-.tools-intro {
-  max-width: 62ch;
-  margin-bottom: 2rem;
-  font-size: 1.125rem;
-}
-
-/* Navy panels on the sky plane, in both themes. */
-.tool {
-  display: flex;
-  flex-direction: column;
-  padding: 1.618rem 1.618rem 1.4rem;
-  background: var(--ae-navy);
-  color: var(--ae-white);
-  border-radius: var(--ae-radius);
-}
-
-.tool h4 {
-  margin: 0 0 0.6rem;
-  line-height: 1.2;
-  font-size: 1.75rem;
-  letter-spacing: -0.02em;
-}
-
-.tool-use {
-  margin-top: auto;
-  padding-top: 1rem;
-  color: var(--ae-orange);
-  font-size: 0.875rem;
+.usecases dt {
   font-weight: 700;
-  letter-spacing: 0.06em;
+}
+
+.usecases dd {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+/* The example panel is sky in both themes. */
+.case-panel {
+  padding: 2rem;
+  border-radius: 6px;
+  background: var(--ae-sky);
+  color: var(--ae-navy);
+}
+
+.case-label {
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-/* How I work -------------------------------------------------------------- */
+.case-panel h3 {
+  margin-bottom: 1.25rem;
+  color: var(--ae-navy);
+}
+
+.case-stats {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.case-stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--ae-navy) 25%, transparent);
+}
+
+.case-stats strong {
+  min-width: 1.5rem;
+  color: var(--ae-navy);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.case-note {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* How I work ---------------------------------------------------------------- */
+
+.principle-num {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.pull-line {
+  max-width: 60ch;
+  margin: 3rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.1875rem;
+}
 
 .principles {
   display: grid;
@@ -1114,12 +1089,6 @@ button:focus-visible {
     gap: 0 2rem;
   }
 
-  .principles article {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    align-content: start;
-  }
 }
 
 .principles article {
@@ -1197,6 +1166,20 @@ button:focus-visible {
 
 .contact .section-title {
   max-width: 18ch;
+}
+
+/* Copy button: for visitors whose browser has no mail app set up. */
+.copy-email {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ae-navy);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
 }
 
 .contact-action {
@@ -1282,4 +1265,23 @@ button:focus-visible {
 
 .motion .service.reveal.is-visible::before {
   scale: 1 1;
+}
+
+/* Phones: Callbook steps sit compact, number beside the text. */
+@media (max-width: 47.99rem) {
+  .flow li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.9rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .flow-num {
+    grid-row: span 2;
+    margin: 0;
+  }
+}
+
+.usecases dt {
+  margin: 0;
 }

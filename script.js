@@ -237,6 +237,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Copy email: a fallback for visitors with no mail app set up, where a
+  // mailto link does nothing useful.
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = "Copied to clipboard";
+      } catch (e) {
+        btn.textContent = btn.dataset.copy;
+      }
+      track("email_copy", { location: btn.dataset.trackLocation || "" });
+      setTimeout(() => { btn.textContent = label; }, 2500);
+    });
+  });
+
   // Scroll reveals: content eases into place as it enters the viewport. Skipped
   // entirely for reduced motion or old browsers, so nothing is ever left hidden.
   if (reduceMotion || !("IntersectionObserver" in window)) return;
@@ -244,11 +260,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Containers first; anything inside an element that already reveals is skipped,
   // so nothing animates twice.
   const selectors = [
-    ".service-list > *",
-    ".example-story > *",
-    ".example-brief",
+    ".package-list > *",
+    ".flow > *",
+    ".usecases-layout > *",
     ".principles > *",
-    ".tool-list > *",
     ".about-layout > *",
     ".contact-layout > *",
     ".band .eyebrow, .band .section-title, .band .section-intro",
