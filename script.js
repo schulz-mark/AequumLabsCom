@@ -274,11 +274,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Ike, the page guide: asks what the visitor is here for, then visibly moves
   // the most useful sections to the top. Every section stays on the page; only
   // the order changes. The choice lasts for this browser session.
+  //
+  // Ike's life: he always hovers (CSS); his expression follows the moment
+  // (waving hello, curious while waiting, excited when an option is pointed
+  // at, presenting when done, reassuring on reset or dismiss, celebrating when
+  // someone reaches out); he spins to his back while he works; and on desktop
+  // he leans slightly toward the pointer.
   const ike = document.querySelector("[data-ike]");
   if (ike) {
     const main = document.querySelector("main");
-        const say = ike.querySelector(".ike-say");
-    const botSvg = ike.querySelector(".bot");
+    const say = ike.querySelector(".ike-say");
+    const figure = ike.querySelector(".ike-figure");
+    const poses = new Map([...ike.querySelectorAll(".ike-pose")].map((img) => [img.dataset.pose, img]));
     const choices = ike.querySelectorAll("[data-ike-choice]");
     const greeting = say.textContent;
     const orders = {
@@ -289,7 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     const names = {
       services: "the services", callbook: "Callbook in practice", about: "Mark's background",
-      "why-aequum": "why Aequum Labs exists", contact: "how to get in touch",
+      "why-aequum": "the Aequum Labs story", contact: "how to reach Mark",
     };
     const labels = {
       company: "learning about Aequum Labs",
@@ -301,7 +308,82 @@ document.addEventListener("DOMContentLoaded", () => {
     const demoCopy = document.querySelectorAll("[data-ike-demo]");
     demoCopy.forEach((el) => { el.dataset.ikeDefault = el.textContent.trim().replace(/\s+/g, " "); });
     let busy = false;
+    let chosen = sessionStorage.getItem("ae-ike-choice");
+    let restingPose = "waving-hello";
+    let idleTimer = null;
 
+    // Expressions ---------------------------------------------------------------
+    const setPose = (name) => {
+      if (!poses.has(name)) return;
+      poses.forEach((img, key) => img.classList.toggle("is-on", key === name));
+    };
+    const rest = (name) => { restingPose = name; setPose(name); };
+
+    // A turn: squeeze to edge-on, swap the view, open back out. Through the side
+    // view to the back (no chest mark there), hold while working, then back to
+    // the front in the given pose.
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const squeeze = (to, ms) => {
+      figure.style.transition = `rotate 0.5s ease, scale ${ms}ms ${to === 0 ? "ease-in" : "ease-out"}`;
+      figure.style.scale = `${to} 1`;
+      return wait(ms);
+    };
+    const turnAround = async () => {
+      await squeeze(0, 110); setPose("side");
+      await squeeze(1, 110); await squeeze(0, 110); setPose("back");
+      await squeeze(1, 120);
+    };
+    const turnBack = async (pose) => {
+      await squeeze(0, 110); setPose("side");
+      await squeeze(1, 100); await squeeze(0, 100); setPose(pose);
+      await squeeze(1, 160);
+      figure.style.removeProperty("scale");
+      figure.style.removeProperty("transition");
+      restingPose = pose;
+    };
+
+    // While waiting for a choice: curious after a few seconds, with an
+    // occasional wave so he doesn't feel frozen (a few times at most).
+    const startIdle = () => {
+      clearTimeout(idleTimer);
+      if (chosen || reduceMotion) return;
+      let waves = 0;
+      const tick = () => {
+        if (chosen || busy) return;
+        if (restingPose === "curious" && waves < 3) {
+          waves += 1;
+          setPose("waving-hello");
+          idleTimer = setTimeout(() => { setPose("curious"); idleTimer = setTimeout(tick, 11000); }, 1600);
+        } else {
+          rest("curious");
+          idleTimer = setTimeout(tick, 11000);
+        }
+      };
+      idleTimer = setTimeout(tick, 6000);
+    };
+
+    // Excited when an option is pointed at or focused.
+    ike.querySelectorAll(".ike-options button").forEach((button) => {
+      const on = () => { if (!busy) setPose("excited"); };
+      const off = () => { if (!busy) setPose(restingPose); };
+      button.addEventListener("mouseenter", on);
+      button.addEventListener("focus", on);
+      button.addEventListener("mouseleave", off);
+      button.addEventListener("blur", off);
+    });
+
+    // Lean toward the pointer while it's over the band (desktop only).
+    if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+      ike.addEventListener("pointermove", (event) => {
+        const box = figure.getBoundingClientRect();
+        const dx = event.clientX - (box.left + box.width / 2);
+        const lean = Math.max(-1, Math.min(1, dx / 500)) * 6;
+        figure.style.setProperty("--lean", `${lean.toFixed(2)}deg`);
+      });
+      ike.addEventListener("pointerleave", () => figure.style.setProperty("--lean", "0deg"));
+    }
+
+    // Arranging ---------------------------------------------------------------
     const settle = (choice) => {
       demoCopy.forEach((el) => {
         el.textContent = choice === "demo" ? el.dataset.ikeDemo : el.dataset.ikeDefault;
@@ -314,12 +396,14 @@ document.addEventListener("DOMContentLoaded", () => {
       choices.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ikeChoice === choice && choice !== "all")));
     };
 
+    const pinnedLine = (choice) => (choice === "all"
+      ? "The page is in its usual order. Want me to arrange it for you?"
+      : `I arranged this page for ${labels[choice]}.`);
+
     const pin = (choice) => {
       ike.classList.add("is-pinned");
       ike.classList.remove("is-changing");
-      say.textContent = choice === "all"
-        ? "Page is in its usual order. Want me to arrange it for you?"
-        : `I arranged this page for ${labels[choice]}.`;
+      say.textContent = pinnedLine(choice);
       updateStickVars();
     };
 
@@ -334,12 +418,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const run = (choice) => {
       if (busy) return;
       busy = true;
+      chosen = choice;
+      clearTimeout(idleTimer);
       sessionStorage.setItem("ae-ike-choice", choice);
       track("ike_choice", { choice });
+      const endPose = choice === "all" ? "reassuring" : "presenting";
+
       if (reduceMotion) {
         arrange(choice);
         settle(choice);
         pin(choice);
+        rest(endPose);
         busy = false;
         return;
       }
@@ -349,6 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ike.classList.remove("is-changing");
       updateStickVars();
       say.textContent = choice === "all" ? "Putting everything back…" : "On it! Let me rearrange the page for you…";
+      turnAround();
 
       // Bring the top of the content into view so the move can be seen.
       const hero = document.getElementById("top");
@@ -358,7 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         if (choice !== "all") say.textContent = `Moving ${firstName} to the top…`;
         const moved = arrange(choice);
-        moved.forEach(({ el, dy }, i) => {
+        moved.forEach(({ el, dy }) => {
           el.classList.add("ike-moving");
           el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }],
             { duration: 1100, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
@@ -368,10 +458,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       setTimeout(() => {
         settle(choice);
+        turnBack(endPose);
         const target = choice === "all" ? hero : document.getElementById(orders[choice][0]);
         target.scrollIntoView({ behavior: "smooth", block: "start" });
         say.textContent = choice === "all" ? "Done. Everything is back in its usual place." : "Done! Here's what I picked for you.";
-      }, 2200);
+      }, 2100);
 
       setTimeout(() => {
         ike.classList.remove("is-working");
@@ -386,28 +477,61 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ike.querySelector(".ike-change").addEventListener("click", () => {
       ike.classList.toggle("is-changing");
-      say.textContent = ike.classList.contains("is-changing") ? "Sure. What would you like to see?" : say.textContent;
+      const open = ike.classList.contains("is-changing");
+      say.textContent = open ? "Sure. What would you like to see?" : pinnedLine(chosen || "all");
+      rest(open ? "curious" : "presenting");
     });
 
-    // Dismiss hides Ike for the rest of this session (a new tab starts fresh).
+    // Celebrate briefly when someone reaches out.
+    let cheerTimer = null;
+    document.addEventListener("click", (event) => {
+      const reach = event.target.closest('a[href^="mailto:"], [data-copy]');
+      if (!reach || busy || ike.classList.contains("is-dismissed")) return;
+      clearTimeout(cheerTimer);
+      const before = say.textContent;
+      setPose("celebrating");
+      say.textContent = "Great! Mark will be glad to hear from you.";
+      cheerTimer = setTimeout(() => { setPose(restingPose); say.textContent = before; }, 3000);
+    });
+
+    // Dismiss: a reassuring word, then he floats off and the band closes. He
+    // stays away for the rest of this session (a new tab starts fresh).
     ike.querySelector(".ike-dismiss").addEventListener("click", () => {
       sessionStorage.setItem("ae-ike-dismissed", "1");
       track("ike_dismiss", {});
-      ike.classList.add("is-dismissed");
-      updateStickVars();
+      clearTimeout(idleTimer);
+      const close = () => {
+        ike.classList.add("is-dismissed");
+        updateStickVars();
+      };
+      if (reduceMotion) { close(); return; }
+      busy = true;
+      rest("reassuring");
+      say.textContent = "No problem. I'll stay out of the way.";
+      setTimeout(() => ike.classList.add("is-leaving"), 1100);
+      setTimeout(() => {
+        const h = ike.offsetHeight;
+        ike.style.overflow = "hidden";
+        ike.animate([{ height: `${h}px` }, { height: "0px", paddingBlock: "0", borderWidth: "0" }],
+          { duration: 350, easing: "ease-in", fill: "forwards" });
+        setTimeout(close, 360);
+      }, 1900);
     });
     if (sessionStorage.getItem("ae-ike-dismissed")) {
       ike.classList.add("is-dismissed");
       updateStickVars();
     }
 
-    const saved = sessionStorage.getItem("ae-ike-choice");
-    if (saved && orders[saved]) {
-      arrange(saved);
-      settle(saved);
-      pin(saved);
+    if (chosen && orders[chosen]) {
+      arrange(chosen);
+      settle(chosen);
+      pin(chosen);
+      rest(chosen === "all" ? "reassuring" : "presenting");
     } else {
+      chosen = null;
       say.textContent = greeting;
+      rest("waving-hello");
+      startIdle();
     }
   }
 

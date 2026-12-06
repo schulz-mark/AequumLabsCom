@@ -1368,17 +1368,10 @@ button:focus-visible {
 
 .ike-layout {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  grid-template-columns: 6rem minmax(0, 1fr) auto;
   gap: 1.25rem;
   align-items: center;
-  padding-block: 1rem;
-  transition: padding 0.3s ease;
-}
-
-.ike-bot {
-  width: 4rem;
-  transition: width 0.3s ease;
-  perspective: 400px;
+  padding-block: 0.75rem;
 }
 
 .ike-talk {
@@ -1416,7 +1409,8 @@ button:focus-visible {
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.ike button:hover {
+.ike button:hover,
+.ike button[aria-pressed="true"] {
   background: var(--ae-navy);
   color: var(--ae-white);
 }
@@ -1430,8 +1424,72 @@ button:focus-visible {
   display: none;
 }
 
-.ike-reset {
-  border-style: dashed !important;
+.ike .ike-reset {
+  border-style: dashed;
+}
+
+/* Dismiss sits at the far right of the band. */
+.ike .ike-dismiss {
+  align-self: center;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ike .ike-dismiss:hover {
+  border-color: var(--ae-navy);
+}
+
+.ike.is-dismissed {
+  display: none;
+}
+
+/* Ike himself: stacked poses, one visible at a time, over a soft hover glow. */
+.ike-bot {
+  position: relative;
+  width: 6rem;
+  height: 6rem;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.ike-figure {
+  position: absolute;
+  inset: 0 0 0.55rem;
+  rotate: var(--lean, 0deg);
+  transition: rotate 0.5s ease;
+  transform-origin: 50% 85%;
+}
+
+.ike-pose {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  opacity: 0;
+  translate: -50% 0;
+  transition: opacity 0.2s ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ike-pose.is-on {
+  opacity: 1;
+}
+
+.ike-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 0.1rem;
+  width: 60%;
+  height: 0.55rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 38% 50%, rgb(240 117 62 / 0.7), transparent),
+    radial-gradient(closest-side at 64% 50%, rgb(40 110 190 / 0.45), transparent);
+  translate: -50% 0;
+  filter: blur(1.5px);
 }
 
 /* After a choice: a slim strip that stays pinned under the nav. */
@@ -1442,12 +1500,21 @@ button:focus-visible {
 }
 
 .ike.is-pinned .ike-layout {
-  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
-  padding-block: 0.5rem;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  padding-block: 0.35rem;
 }
 
 .ike.is-pinned .ike-bot {
-  width: 2.5rem;
+  width: 3rem;
+  height: 3rem;
+}
+
+.ike.is-pinned .ike-figure {
+  inset: 0 0 0.3rem;
+}
+
+.ike.is-pinned .ike-glow {
+  height: 0.3rem;
 }
 
 .ike.is-pinned .ike-say {
@@ -1471,11 +1538,6 @@ button:focus-visible {
   visibility: hidden;
 }
 
-.ike button[aria-pressed="true"] {
-  background: var(--ae-navy);
-  color: var(--ae-white);
-}
-
 /* A progress line runs along the band while Ike works. */
 .ike-progress {
   position: absolute;
@@ -1493,6 +1555,7 @@ button:focus-visible {
   transition: transform 2.2s cubic-bezier(0.3, 0, 0.2, 1);
 }
 
+/* The sections Ike moves get a brief orange outline as they slide. */
 .ike-moving {
   position: relative;
   z-index: 2;
@@ -1504,67 +1567,69 @@ button:focus-visible {
   inset: 0;
   border: 4px solid var(--ae-orange);
   pointer-events: none;
-  animation: ike-glow 2.4s ease-out forwards;
+  animation: ike-outline 2.4s ease-out forwards;
 }
 
-@keyframes ike-glow {
+@keyframes ike-outline {
   0%, 60% { opacity: 1; }
   100% { opacity: 0; }
 }
 
-.bot {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.bot-dark { fill: var(--ae-navy); }
-.bot-light { fill: var(--ae-white); }
-.bot-mid { fill: var(--ae-gray); }
-.bot-accent { fill: var(--ae-orange); }
-.bot-line { stroke: var(--ae-navy); stroke-width: 3; stroke-linecap: round; }
-.bot-smile { fill: none; stroke: var(--ae-navy); stroke-width: 3; stroke-linecap: round; }
-.bot-eye { transform-box: fill-box; transform-origin: center; }
-.bot-arm { transform-box: fill-box; transform-origin: 50% 100%; }
-
+/* Motion: he always hovers; he lifts while working and floats away on dismiss. */
 @media (prefers-reduced-motion: no-preference) {
-  .ike .bot-eye {
-    animation: bot-blink 4.5s infinite;
+  .ike-figure {
+    animation: ike-hover 3.4s ease-in-out infinite alternate;
   }
 
-  .ike:not(.is-pinned) .bot-arm {
-    animation: bot-wave 0.5s ease-in-out 1s 4 alternate;
+  .ike-glow {
+    animation: ike-glow 3.4s ease-in-out infinite alternate;
   }
 
-  .ike.is-working .bot {
-    animation: bot-spin 0.9s cubic-bezier(0.5, 0, 0.3, 1) 2;
+  .ike.is-working .ike-figure {
+    animation: ike-lift 0.9s ease-in-out infinite alternate;
   }
 
-  .ike.is-working .bot-arm {
-    animation: bot-wave 0.25s ease-in-out infinite alternate;
+  .ike.is-leaving .ike-figure {
+    animation: ike-leave 0.9s ease-in forwards;
+  }
+
+  .ike.is-leaving .ike-glow {
+    animation: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
   }
 }
 
-@keyframes bot-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.1); }
+@keyframes ike-hover {
+  from { translate: 0 0; }
+  to { translate: 0 -5px; }
 }
 
-@keyframes bot-wave {
-  from { transform: rotate(-12deg); }
-  to { transform: rotate(18deg); }
+@keyframes ike-glow {
+  from { scale: 1; opacity: 0.95; }
+  to { scale: 0.82; opacity: 0.6; }
 }
 
-@keyframes bot-spin {
-  0% { transform: rotateY(0) scale(1); }
-  50% { transform: rotateY(180deg) scale(1.15); }
-  100% { transform: rotateY(360deg) scale(1); }
+@keyframes ike-lift {
+  from { translate: 0 -4px; }
+  to { translate: 0 -10px; }
+}
+
+@keyframes ike-leave {
+  0% { translate: 0 0; opacity: 1; }
+  25% { translate: 0 4px; opacity: 1; }
+  100% { translate: 0 -60px; opacity: 0; }
 }
 
 @media (max-width: 47.99rem) {
   .ike-layout {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
     align-items: start;
+  }
+
+  .ike-bot {
+    width: 4.5rem;
+    height: 4.5rem;
   }
 
   .ike-options button {
@@ -1573,41 +1638,12 @@ button:focus-visible {
   }
 
   .ike.is-pinned .ike-layout {
+    grid-template-columns: 3rem minmax(0, 1fr);
     align-items: center;
   }
 
   .ike.is-pinned .ike-say {
     flex-basis: 100%;
-  }
-}
-
-@media print {
-  .ike { display: none; }
-}
-
-/* Dismiss sits at the far right of the band. */
-.ike .ike-dismiss {
-  align-self: center;
-  border-color: transparent;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.ike .ike-dismiss:hover {
-  border-color: var(--ae-navy);
-}
-
-.ike.is-dismissed {
-  display: none;
-}
-
-@media (max-width: 47.99rem) {
-  .ike-layout {
-    grid-template-columns: 4rem minmax(0, 1fr);
-  }
-
-  .ike.is-pinned .ike-layout {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
   }
 
   .ike .ike-dismiss {
@@ -1615,6 +1651,10 @@ button:focus-visible {
     justify-self: start;
     padding-inline: 0;
   }
+}
+
+@media print {
+  .ike { display: none; }
 }
 
 /* The fifth service spans the row under the first four. */
