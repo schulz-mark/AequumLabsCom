@@ -333,9 +333,6 @@ button:focus-visible {
     z-index: 10;
   }
 
-  section[id] {
-    scroll-margin-top: 5.5rem;
-  }
 }
 
 @media (max-width: 47.99rem) {
@@ -1690,4 +1687,36 @@ button:focus-visible {
   .package-wide-body {
     padding-top: 0;
   }
+}
+
+/* Jumping to a section lands just below the sticky header and Ike's band. */
+section[id] {
+  scroll-margin-top: var(--stick-h, 0px);
+}
+
+/* Opening paragraphs that answer the visitor's question up front. */
+.about-lede,
+.why-lede {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.why-intro {
+  max-width: 62ch;
+  margin-bottom: 2.618rem;
+}
+
+.why-intro p strong {
+  font-weight: 750;
+}
+
+/* When contact is the last section, it fills the rest of the screen so it can
+   sit at the top of the window instead of leaving the visitor partway through
+   the section before it. Its content stays centred in the orange band. */
+main > .contact:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--stick-h, 0px) - var(--footer-h, 0px));
 }

@@ -253,14 +253,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Sticky offsets: how much of the top of the window the sticky header (and
+  // Ike's pinned band) cover, and how tall the footer is. CSS uses these so
+  // jumping to a section lands just below the sticky bars, and so the contact
+  // section can fill the screen when it's the last thing on the page.
+  const stickyHeader = document.querySelector(".site-header");
+  const footer = document.querySelector(".site-footer");
+  const updateStickVars = () => {
+    const root = document.documentElement.style;
+    const headerH = stickyHeader && getComputedStyle(stickyHeader).position === "sticky" ? stickyHeader.offsetHeight : 0;
+    const band = document.querySelector("[data-ike]");
+    const bandH = band && band.classList.contains("is-pinned") && !band.classList.contains("is-dismissed") ? band.offsetHeight : 0;
+    root.setProperty("--header-h", `${headerH}px`);
+    root.setProperty("--stick-h", `${headerH + bandH}px`);
+    root.setProperty("--footer-h", `${footer ? footer.offsetHeight : 0}px`);
+  };
+  updateStickVars();
+  window.addEventListener("resize", updateStickVars);
+
   // Ike, the page guide: asks what the visitor is here for, then visibly moves
   // the most useful sections to the top. Every section stays on the page; only
   // the order changes. The choice lasts for this browser session.
   const ike = document.querySelector("[data-ike]");
   if (ike) {
     const main = document.querySelector("main");
-    const header = document.querySelector(".site-header");
-    const say = ike.querySelector(".ike-say");
+        const say = ike.querySelector(".ike-say");
     const botSvg = ike.querySelector(".bot");
     const choices = ike.querySelectorAll("[data-ike-choice]");
     const greeting = say.textContent;
@@ -268,7 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
       all: ["services", "callbook", "about", "why-aequum", "contact"],
       company: ["why-aequum", "services", "callbook", "about", "contact"],
       mark: ["about", "why-aequum", "services", "callbook", "contact"],
-      demo: ["callbook", "contact", "services", "why-aequum", "about"],
+      demo: ["contact", "callbook", "services", "about", "why-aequum"],
     };
     const names = {
       services: "the services", callbook: "Callbook in practice", about: "Mark's background",
@@ -281,17 +298,14 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     const contactEmail = document.querySelector('#contact a[href^="mailto:"]');
     const contactHref = contactEmail ? contactEmail.getAttribute("href") : "";
+    const demoCopy = document.querySelectorAll("[data-ike-demo]");
+    demoCopy.forEach((el) => { el.dataset.ikeDefault = el.textContent.trim().replace(/\s+/g, " "); });
     let busy = false;
 
-    // Keep the pinned band just under the sticky header.
-    const setHeaderHeight = () => {
-      const sticky = getComputedStyle(header).position === "sticky";
-      document.documentElement.style.setProperty("--header-h", sticky ? `${header.offsetHeight}px` : "0px");
-    };
-    setHeaderHeight();
-    window.addEventListener("resize", setHeaderHeight);
-
     const settle = (choice) => {
+      demoCopy.forEach((el) => {
+        el.textContent = choice === "demo" ? el.dataset.ikeDemo : el.dataset.ikeDefault;
+      });
       if (contactEmail) {
         contactEmail.setAttribute("href", choice === "demo"
           ? "mailto:mark@aequumlabs.com?subject=Introduction%20and%20Callbook%20demo"
@@ -306,7 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
       say.textContent = choice === "all"
         ? "Page is in its usual order. Want me to arrange it for you?"
         : `I arranged this page for ${labels[choice]}.`;
-      setHeaderHeight();
+      updateStickVars();
     };
 
     const arrange = (choice) => {
@@ -333,7 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const firstName = choice === "all" ? "" : names[orders[choice][0]];
       ike.classList.add("is-pinned", "is-working");
       ike.classList.remove("is-changing");
-      setHeaderHeight();
+      updateStickVars();
       say.textContent = choice === "all" ? "Putting everything back…" : "On it! Let me rearrange the page for you…";
 
       // Bring the top of the content into view so the move can be seen.
@@ -380,8 +394,12 @@ document.addEventListener("DOMContentLoaded", () => {
       sessionStorage.setItem("ae-ike-dismissed", "1");
       track("ike_dismiss", {});
       ike.classList.add("is-dismissed");
+      updateStickVars();
     });
-    if (sessionStorage.getItem("ae-ike-dismissed")) ike.classList.add("is-dismissed");
+    if (sessionStorage.getItem("ae-ike-dismissed")) {
+      ike.classList.add("is-dismissed");
+      updateStickVars();
+    }
 
     const saved = sessionStorage.getItem("ae-ike-choice");
     if (saved && orders[saved]) {
