@@ -3,8 +3,10 @@
 
    Design idea, from the brand pack: related forms, different perspectives, shared
    result; balance is productive, not static. In practice:
-   - Sections alternate between large navy and warm-white planes, with one sky plane
-     and one orange focal plane, for strong contrast in both themes.
+   - Dark theme: navy planes alternating with a lifted navy; never a bright
+     background. Light theme: warm-white planes alternating with a pale sky-gray;
+     never navy. Contact stays orange in both; sky stays as a light-theme plane
+     and a small accent (Ike, panels) in both.
    - Proportions follow the golden ratio (phi = 1.618): hero, about, and contact
      columns split 1.618 : 1, and heading sizes step up by phi.
    - Motion only shows things coming into alignment: content and rules ease into
@@ -13,10 +15,9 @@
 
 /* Tones ------------------------------------------------------------------- */
 
-/* Dark tone: the default page, the inverse bands in light mode, and the footer. */
+/* Dark tone: the dark theme (default). Never a bright background here. */
 :root,
-:root[data-theme="light"] .band-inverse,
-.site-footer {
+:root:not([data-theme="light"]) .site-footer {
   --surface: var(--ae-navy);
   --text: var(--ae-white);
   --muted: color-mix(in srgb, var(--ae-white) 80%, var(--ae-navy));
@@ -28,11 +29,21 @@
   --button-hover-bg: var(--ae-white);
   --button-hover-text: var(--ae-navy);
   --contour: color-mix(in srgb, var(--ae-sky) 14%, var(--ae-navy));
+  --raised: color-mix(in srgb, var(--ae-sky) 11%, var(--ae-navy));
+  --panel-bg: var(--raised);
 }
 
-/* Light tone: the light theme, and the inverse bands in dark mode. */
-:root[data-theme="light"],
+/* Alternating sections in the dark theme: a slightly lifted navy, so the page
+   keeps its rhythm without any glare. */
 :root:not([data-theme="light"]) .band-inverse {
+  --surface: var(--raised);
+  --contour: color-mix(in srgb, var(--ae-sky) 22%, var(--ae-navy));
+  --panel-bg: var(--ae-navy);
+}
+
+/* Light tone: the light theme. Never navy as a background here. */
+:root[data-theme="light"],
+:root[data-theme="light"] .site-footer {
   --surface: var(--ae-white);
   --text: var(--ae-navy);
   --muted: var(--ae-gray);
@@ -44,6 +55,16 @@
   --button-hover-bg: var(--ae-navy);
   --button-hover-text: var(--ae-white);
   --contour: var(--ae-sky);
+  --panel-bg: var(--ae-white);
+}
+
+/* Alternating sections and the footer in the light theme: a pale sky-gray.
+   Muted text is a touch darker here to keep its contrast. */
+:root[data-theme="light"] .band-inverse,
+:root[data-theme="light"] .site-footer {
+  --surface: color-mix(in srgb, var(--ae-sky) 30%, var(--ae-white));
+  --muted: color-mix(in srgb, var(--ae-gray) 75%, var(--ae-navy));
+  --contour: color-mix(in srgb, var(--ae-sky) 70%, var(--ae-white));
 }
 
 :root {
@@ -71,6 +92,23 @@
 .tone-sky {
   --surface: var(--ae-sky);
   --contour: color-mix(in srgb, var(--ae-navy) 10%, var(--ae-sky));
+}
+
+/* In the dark theme the sky plane goes dark too, keeping sky as its accent. */
+:root:not([data-theme="light"]) .tone-sky {
+  --surface: var(--ae-navy);
+  --text: var(--ae-white);
+  --muted: color-mix(in srgb, var(--ae-white) 80%, var(--ae-navy));
+  --eyebrow: var(--ae-sky);
+  --rule: color-mix(in srgb, var(--ae-white) 22%, transparent);
+  --rule-strong: var(--ae-white);
+  --focus: var(--ae-white);
+  --contour: color-mix(in srgb, var(--ae-sky) 14%, var(--ae-navy));
+  --panel-bg: var(--raised);
+}
+
+:root:not([data-theme="light"]) .tone-sky .eyebrow::before {
+  background: var(--ae-orange);
 }
 
 .tone-orange {
@@ -1297,14 +1335,15 @@ button:focus-visible {
 .lab {
   margin-top: 3.5rem;
   padding: 2rem;
+  border: 1px solid var(--rule);
   border-radius: 6px;
-  background: var(--ae-navy);
-  color: var(--ae-white);
+  background: var(--panel-bg);
+  color: var(--text);
 }
 
 .lab-title {
   margin-bottom: 1.5rem;
-  color: var(--ae-white);
+  color: var(--text);
 }
 
 .lab-steps {
@@ -1340,20 +1379,20 @@ button:focus-visible {
   gap: 0.6rem 1rem;
   margin: 0;
   padding: 1.25rem 0 0;
-  border-top: 1px solid color-mix(in srgb, var(--ae-white) 22%, transparent);
+  border-top: 1px solid var(--rule);
   list-style: none;
-  color: color-mix(in srgb, var(--ae-white) 82%, var(--ae-navy));
+  color: var(--muted);
   font-size: 0.9375rem;
 }
 
 .lab-tools li {
   padding: 0.35rem 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--ae-sky) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--eyebrow) 45%, transparent);
   border-radius: 999px;
 }
 
 .lab-tools strong {
-  color: var(--ae-sky);
+  color: var(--eyebrow);
 }
 
 /* Ike, the page guide --------------------------------------------------------- */
