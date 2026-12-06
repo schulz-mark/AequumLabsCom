@@ -253,18 +253,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Page guide: a robot host asks what the visitor is here for, then moves the
-  // most useful sections to the top. Every section stays on the page; only the
-  // order changes. The choice lasts for this browser session.
-  const host = document.querySelector("[data-host]");
-  if (host) {
+  // Ike, the page guide: asks what the visitor is here for, then visibly moves
+  // the most useful sections to the top. Every section stays on the page; only
+  // the order changes. The choice lasts for this browser session.
+  const ike = document.querySelector("[data-ike]");
+  if (ike) {
     const main = document.querySelector("main");
-    const panel = host.querySelector(".host-panel");
-    const badge = host.querySelector(".host-badge");
-    const say = host.querySelector(".host-say");
-    const bot = host.querySelector(".host-bot");
-    const reset = host.querySelector(".host-reset");
-    const choices = host.querySelectorAll("[data-host-choice]");
+    const header = document.querySelector(".site-header");
+    const say = ike.querySelector(".ike-say");
+    const botSvg = ike.querySelector(".bot");
+    const choices = ike.querySelectorAll("[data-ike-choice]");
     const greeting = say.textContent;
     const orders = {
       all: ["services", "callbook", "about", "why-aequum", "contact"],
@@ -272,99 +270,136 @@ document.addEventListener("DOMContentLoaded", () => {
       mark: ["about", "why-aequum", "services", "callbook", "contact"],
       demo: ["callbook", "contact", "services", "why-aequum", "about"],
     };
-    const replies = {
-      all: "Done. The page is back in its usual order.",
-      company: "Here you go: why Aequum Labs exists comes first, then the services.",
-      mark: "Here you go: Mark's background comes first, then what he offers.",
-      demo: "Here you go: Callbook comes first, then how to ask Mark for a demo.",
+    const names = {
+      services: "the services", callbook: "Callbook in practice", about: "Mark's background",
+      "why-aequum": "why Aequum Labs exists", contact: "how to get in touch",
+    };
+    const labels = {
+      company: "learning about Aequum Labs",
+      mark: "getting to know Mark",
+      demo: "an introduction and demo",
     };
     const contactEmail = document.querySelector('#contact a[href^="mailto:"]');
     const contactHref = contactEmail ? contactEmail.getAttribute("href") : "";
-    let closeTimer = null;
+    let busy = false;
 
-    badge.appendChild(bot.querySelector(".bot").cloneNode(true));
+    // Keep the pinned band just under the sticky header.
+    const setHeaderHeight = () => {
+      const sticky = getComputedStyle(header).position === "sticky";
+      document.documentElement.style.setProperty("--header-h", sticky ? `${header.offsetHeight}px` : "0px");
+    };
+    setHeaderHeight();
+    window.addEventListener("resize", setHeaderHeight);
 
-    const setOpen = (open) => {
-      host.classList.toggle("is-open", open);
-      badge.setAttribute("aria-expanded", String(open));
+    const makeTag = (text) => {
+      const tag = document.createElement("p");
+      tag.className = "ike-tag";
+      tag.appendChild(botSvg.cloneNode(true));
+      tag.append(text);
+      return tag;
     };
 
-    const spin = (el) => {
-      el.classList.remove("is-spinning");
-      void el.offsetWidth;
-      el.classList.add("is-spinning");
-    };
+    const clearTags = () => document.querySelectorAll(".ike-tag").forEach((t) => t.remove());
 
-    const arrange = (choice, animate) => {
-      const els = orders[choice].map((id) => document.getElementById(id)).filter(Boolean);
-      const before = new Map(els.map((el) => [el, el.getBoundingClientRect().top]));
-      els.forEach((el) => main.appendChild(el));
+    const settle = (choice) => {
+      clearTags();
+      if (choice !== "all") {
+        const first = document.getElementById(orders[choice][0]);
+        first.querySelector(".shell").prepend(makeTag("Picked by Ike for you"));
+      }
       if (contactEmail) {
         contactEmail.setAttribute("href", choice === "demo"
           ? "mailto:mark@aequumlabs.com?subject=Introduction%20and%20Callbook%20demo"
           : contactHref);
       }
-      choices.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.hostChoice === choice)));
-      reset.hidden = choice === "all";
-      if (!animate) return;
-      // Slide each section from where it was to where it now sits.
-      els.forEach((el) => {
-        const dy = before.get(el) - el.getBoundingClientRect().top;
-        if (dy) {
+      choices.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ikeChoice === choice && choice !== "all")));
+    };
+
+    const pin = (choice) => {
+      ike.classList.add("is-pinned");
+      ike.classList.remove("is-changing");
+      say.textContent = choice === "all"
+        ? "Page is in its usual order. Want me to arrange it for you?"
+        : `I arranged this page for ${labels[choice]}.`;
+      setHeaderHeight();
+    };
+
+    const arrange = (choice) => {
+      const els = orders[choice].map((id) => document.getElementById(id)).filter(Boolean);
+      const before = new Map(els.map((el) => [el, el.getBoundingClientRect().top]));
+      els.forEach((el) => main.appendChild(el));
+      return els.filter((el) => Math.abs(before.get(el) - el.getBoundingClientRect().top) > 1)
+        .map((el) => ({ el, dy: before.get(el) - el.getBoundingClientRect().top }));
+    };
+
+    const run = (choice) => {
+      if (busy) return;
+      busy = true;
+      sessionStorage.setItem("ae-ike-choice", choice);
+      track("ike_choice", { choice });
+      clearTags();
+
+      if (reduceMotion) {
+        arrange(choice);
+        settle(choice);
+        pin(choice);
+        busy = false;
+        return;
+      }
+
+      const firstName = choice === "all" ? "" : names[orders[choice][0]];
+      ike.classList.add("is-pinned", "is-working");
+      ike.classList.remove("is-changing");
+      setHeaderHeight();
+      say.textContent = choice === "all" ? "Putting everything back…" : "On it! Let me rearrange the page for you…";
+
+      // Bring the top of the content into view so the move can be seen.
+      const hero = document.getElementById("top");
+      const startY = hero.offsetTop + hero.offsetHeight - window.innerHeight * 0.35;
+      window.scrollTo({ top: Math.max(0, startY), behavior: "smooth" });
+
+      setTimeout(() => {
+        if (choice !== "all") say.textContent = `Moving ${firstName} to the top…`;
+        const moved = arrange(choice);
+        moved.forEach(({ el, dy }, i) => {
+          el.classList.add("ike-moving");
+          if (i < 3) el.querySelector(".shell").prepend(makeTag("Ike moved this"));
           el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }],
-            { duration: 900, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
-        }
-      });
+            { duration: 1100, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+          setTimeout(() => el.classList.remove("ike-moving"), 2400);
+        });
+      }, 700);
+
+      setTimeout(() => {
+        settle(choice);
+        const target = choice === "all" ? hero : document.getElementById(orders[choice][0]);
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        say.textContent = choice === "all" ? "Done. Everything is back in its usual place." : "Done! Here's what I picked for you.";
+      }, 2200);
+
+      setTimeout(() => {
+        ike.classList.remove("is-working");
+        pin(choice);
+        busy = false;
+      }, 3600);
     };
 
     choices.forEach((button) => {
-      button.addEventListener("click", () => {
-        const choice = button.dataset.hostChoice;
-        clearTimeout(closeTimer);
-        sessionStorage.setItem("ae-host-choice", choice);
-        track("host_choice", { choice });
-        say.textContent = replies[choice];
-        if (reduceMotion) {
-          arrange(choice, false);
-        } else {
-          spin(bot);
-          setTimeout(() => arrange(choice, true), 450);
-        }
-        const target = choice === "all" ? document.getElementById("top") : document.getElementById(orders[choice][0]);
-        setTimeout(() => {
-          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-        }, reduceMotion ? 0 : 1400);
-        closeTimer = setTimeout(() => {
-          setOpen(false);
-          spin(badge);
-        }, 3200);
-      });
+      button.addEventListener("click", () => run(button.dataset.ikeChoice));
     });
 
-    host.querySelector(".host-close").addEventListener("click", () => {
-      clearTimeout(closeTimer);
-      setOpen(false);
-      sessionStorage.setItem("ae-host-closed", "1");
-      track("host_close", {});
-      badge.focus();
+    ike.querySelector(".ike-change").addEventListener("click", () => {
+      ike.classList.toggle("is-changing");
+      say.textContent = ike.classList.contains("is-changing") ? "Sure. What would you like to see?" : say.textContent;
     });
 
-    badge.addEventListener("click", () => {
-      say.textContent = sessionStorage.getItem("ae-host-choice") ? "Want to see the page another way?" : greeting;
-      setOpen(true);
-      panel.querySelector("[data-host-choice]").focus();
-    });
-
-    const saved = sessionStorage.getItem("ae-host-choice");
-    host.hidden = false;
+    const saved = sessionStorage.getItem("ae-ike-choice");
     if (saved && orders[saved]) {
-      arrange(saved, false);
-      setOpen(false);
-    } else if (sessionStorage.getItem("ae-host-closed")) {
-      setOpen(false);
+      arrange(saved);
+      settle(saved);
+      pin(saved);
     } else {
-      setOpen(false);
-      setTimeout(() => setOpen(true), 1500);
+      say.textContent = greeting;
     }
   }
 
