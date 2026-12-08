@@ -523,68 +523,18 @@ button:focus-visible {
   line-height: 1.55;
 }
 
-/* The tag, the button, and the text beside them all sit on one two-column grid:
-   tag and button share the left column (same width), and the label and the
-   "See the services" link share the right column (same starting point). */
-.hero-offer {
-  display: grid;
-  grid-template-columns: minmax(10rem, max-content) minmax(0, 1fr);
-  column-gap: 0.85rem;
-  margin-top: 1.75rem;
-}
-
-.status-list,
+/* One primary action, with a quieter link beside it for visitors who want to
+   look around first. They stack on narrow phones. */
 .hero-actions {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-}
-
-.status-list {
-  row-gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-weight: 600;
-}
-
-.status-list li {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-}
-
-.status-list .tag {
-  margin: 0;
-}
-
-.hero-actions {
-  margin-top: 2.618rem;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
 }
 
 .hero-actions .ae-button {
   text-align: center;
-}
-
-.hero-actions .text-link {
-  justify-self: start;
-}
-
-@media (max-width: 30rem) {
-  .hero-offer {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .status-list li {
-    gap: 0.5rem;
-    justify-items: start;
-  }
-
-  .hero-actions {
-    row-gap: 1rem;
-  }
 }
 
 /* Hero video: a 4:5 frame in the right column on desktop, below the copy on
@@ -799,24 +749,10 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-/* What's available now gets the solid tag; what's in development gets a quieter
-   dashed outline, so the difference doesn't rely on color alone. */
-.tag-now {
-  background: var(--text);
-  color: var(--surface);
-  border: 1px solid var(--text);
-}
-
+/* Something in development gets a quiet dashed outline. */
 .tag-dev {
   color: var(--text);
   border: 1px dashed var(--muted);
-}
-
-.center-mark {
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 2px;
-  background: var(--ae-orange);
 }
 
 /* Services ---------------------------------------------------------------- */
