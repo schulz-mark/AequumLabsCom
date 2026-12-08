@@ -154,10 +154,12 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (e) {}
 
     const LOGO_MS = 4200;
+    const SWAP_MS = 600; // longer than the 0.45s fade in styles.css
     let nextClip = 0;
     let onLogo = true;
     let paused = false;
     let logoTimer = null;
+    let swapTimer = null;
     const shown = new Set();
 
     const setButton = () => {
@@ -174,11 +176,16 @@ document.addEventListener("DOMContentLoaded", () => {
       void logo.offsetWidth;
       logo.classList.add("is-playing");
       if (textEl) textEl.textContent = defaultText;
-      // Load the next clip while the logo plays.
+      // Load the next clip while the logo plays, but only once the finished
+      // video has faded out: swapping it sooner shows the next clip's first
+      // frame through the fade.
       const clip = bank[nextClip];
+      clearTimeout(swapTimer);
       if (video.getAttribute("src") !== clip.src) {
-        video.src = clip.src;
-        video.load();
+        swapTimer = setTimeout(() => {
+          video.src = clip.src;
+          video.load();
+        }, SWAP_MS);
       }
       clearTimeout(logoTimer);
       if (!paused) logoTimer = setTimeout(showVideo, LOGO_MS);
@@ -186,6 +193,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const showVideo = () => {
       const clip = bank[nextClip];
+      clearTimeout(swapTimer);
+      if (video.getAttribute("src") !== clip.src) video.src = clip.src;
       onLogo = false;
       logo.classList.remove("is-active");
       video.classList.add("is-active");
