@@ -2023,3 +2023,12 @@ main > .contact:last-child {
   .contact-peek-shell { display: none; }
   .contact { padding-bottom: clamp(4.236rem, 9vw, 6.854rem); }
 }
+
+/* Hero: the AI line sits just under the proof line, its lead in full-strength text. */
+.proof-ai {
+  margin-top: 0.5rem;
+}
+
+.proof-ai strong {
+  color: var(--text);
+}
