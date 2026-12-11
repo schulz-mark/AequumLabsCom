@@ -1968,3 +1968,8 @@ main > .contact:last-child {
 .proof-ai strong {
   color: var(--text);
 }
+
+/* Links straight to one service land below the sticky bars. */
+.package[id] {
+  scroll-margin-top: calc(var(--stick-h, 0px) + 1rem);
+}
